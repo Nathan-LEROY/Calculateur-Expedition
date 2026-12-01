@@ -489,5 +489,40 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+        <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const boutonMenu = document.getElementById("btnMenuMobile");
+    const menuLateral = document.getElementById("menuLateral");
+
+    if (!boutonMenu || !menuLateral) return;
+
+    function verifierTailleEcran() {
+        if (window.innerWidth <= 1000) {
+            menuLateral.classList.add("menu-ferme");
+            boutonMenu.style.display = "block";
+            boutonMenu.setAttribute("aria-expanded", "false");
+        } else {
+            menuLateral.classList.remove("menu-ferme");
+            boutonMenu.style.display = "none";
+        }
+    }
+
+    boutonMenu.addEventListener("click", function () {
+
+        const menuFerme = menuLateral.classList.toggle("menu-ferme");
+
+        boutonMenu.setAttribute("aria-expanded", String(!menuFerme));
+
+        boutonMenu.textContent = menuFerme ? "☰ MENU" : "✖ FERMER";
+
+    });
+
+    window.addEventListener("resize", verifierTailleEcran);
+
+    verifierTailleEcran();
+
+});
+</script>
 </body>
 </html>
