@@ -39,7 +39,7 @@
 <div class="application">
 
 
-    <header>
+    <header id="tableau-de-bord" class="entete-interne">
 
         <h1>📦 Calculateur d'Expédition</h1>
 
@@ -47,6 +47,32 @@
 
     </header>
 
+    <!-- MENU LATÉRAL -->
+    <nav class="menu-lateral" aria-label="Menu principal">
+        <div class="menu-lateral-titre">
+            <span>📦</span>
+            <div>
+                <strong>EXPÉDITION</strong>
+                <small>Menu principal</small>
+            </div>
+        </div>
+
+        <a href="#section-calcul" class="lien-menu actif">
+            <span>🧮</span> Calcul d'expédition
+        </a>
+        <a href="#infos-produit" class="lien-menu">
+            <span>🔎</span> Informations produit
+        </a>
+        <a href="#gestion-transitaires" class="lien-menu">
+            <span>🚚</span> Gestion des transitaires
+        </a>
+        <a href="#bloc-taux" class="lien-menu">
+            <span>⚙️</span> Taux et paramètres
+        </a>
+        <a href="#bloc-devis" class="lien-menu">
+            <span>📄</span> Mes devis
+        </a>
+    </nav>
 
     <main>
 
@@ -55,7 +81,7 @@
              MODE D'EXPÉDITION
         ========================================== -->
 
-        <section class="bloc">
+        <section class="bloc" id="section-calcul">
 
             <h2>🚚 Mode d'expédition</h2>
 
@@ -582,6 +608,13 @@
 
         </section>
 
+
+        <!-- FUTURE ZONE DE GESTION DES TRANSITAIRES -->
+        <section class="bloc zone-transitaires" id="gestion-transitaires">
+            <h2>🚚 Gestion des transitaires</h2>
+            <p>Cette rubrique accueillera la création des transitaires et la gestion de leurs tarifs personnalisés.</p>
+            <p class="message-information">Les tarifs existants du calculateur restent inchangés pour le moment.</p>
+        </section>
 
     </main>
 
