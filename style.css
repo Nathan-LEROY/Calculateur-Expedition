@@ -912,3 +912,36 @@ html {
     }
 
 }
+/* ==========================================
+   MENU DÉROULANT SUR MOBILE
+========================================== */
+
+/* Bouton caché sur PC */
+#btnMenuMobile {
+    display: none;
+}
+
+/* Adaptation mobile et zoom */
+@media (max-width: 1000px) {
+
+    #btnMenuMobile {
+        display: block;
+        width: 100%;
+        max-width: 160px;
+        min-height: 42px;
+        margin: 0 0 10px;
+        padding: 10px 15px;
+        background: #176B45;
+        color: white;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    .menu-lateral.menu-ferme {
+        display: none;
+    }
+
+    .menu-lateral:not(.menu-ferme) {
+        display: flex;
+    }
+}
