@@ -1,637 +1,384 @@
 <!DOCTYPE html>
+
 <html lang="fr">
-
 <head>
-
-    <link rel="manifest" href="manifest.json">
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Calculateur d'Expédition</title>
-
-    <link rel="stylesheet" href="style.css">
-
+<link href="manifest.json" rel="manifest"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calculateur d'Expédition</title>
+<link href="style.css" rel="stylesheet"/>
 </head>
-
 <body>
-
 <header class="entete-application">
-
-    <div class="logo-application">
+<div class="logo-application">
         📦
     </div>
-
-    <div>
-
-        <h1>Calculateur d'Expédition</h1>
-
-        <p>
-            ✈️ Avion &nbsp; | &nbsp; 🚢 Maritime
+<div>
+<h1>Calculateur d'Expédition</h1>
+<p>
+            ✈️ Avion   |   🚢 Maritime
         </p>
-
-    </div>
-
+</div>
 </header>
-
-
 <div class="application">
-
-
-    <header id="tableau-de-bord" class="entete-interne">
-
-        <h1>📦 Calculateur d'Expédition</h1>
-
-        <p>Calcul des frais d'envoi</p>
-
-    </header>
-
-    <!-- MENU LATÉRAL -->
-    <nav class="menu-lateral" aria-label="Menu principal">
-        <div class="menu-lateral-titre">
-            <span>📦</span>
-            <div>
-                <strong>EXPÉDITION</strong>
-                <small>Menu principal</small>
-            </div>
-        </div>
-
-        <a href="#section-calcul" class="lien-menu actif">
-            <span>🧮</span> Calcul d'expédition
+<header class="entete-interne" id="tableau-de-bord">
+<h1>📦 Calculateur d'Expédition</h1>
+<p>Calcul des frais d'envoi</p>
+</header>
+<!-- MENU LATÉRAL -->
+<nav aria-label="Menu principal" class="menu-lateral">
+<div class="menu-lateral-titre">
+<span>📦</span>
+<div>
+<strong>EXPÉDITION</strong>
+<small>Menu principal</small>
+</div>
+</div>
+<a aria-current="page" class="lien-menu actif" data-page-target="calcul" href="#">
+<span>🧮</span> Calcul d'expédition
         </a>
-        <a href="#infos-produit" class="lien-menu">
-            <span>🔎</span> Informations produit
+<a aria-current="false" class="lien-menu" data-page-target="infos" href="#">
+<span>🔎</span> Informations produit
         </a>
-        <a href="#gestion-transitaires" class="lien-menu">
-            <span>🚚</span> Gestion des transitaires
+<a aria-current="false" class="lien-menu" data-page-target="transitaires" href="#">
+<span>🚚</span> Gestion des transitaires
         </a>
-        <a href="#bloc-taux" class="lien-menu">
-            <span>⚙️</span> Taux et paramètres
+<a aria-current="false" class="lien-menu" data-page-target="parametres" href="#">
+<span>⚙️</span> Taux et paramètres
         </a>
-        <a href="#bloc-devis" class="lien-menu">
-            <span>📄</span> Mes devis
+<a aria-current="false" class="lien-menu" data-page-target="devis" href="#">
+<span>📄</span> Mes devis
         </a>
-    </nav>
-
-    <main>
-
-
-        <!-- ==========================================
+</nav>
+<main>
+<!-- ==========================================
              MODE D'EXPÉDITION
         ========================================== -->
 
-        <section class="bloc" id="section-calcul">
-
-            <h2>🚚 Mode d'expédition</h2>
-
-            <label for="transport">
-                Choisir le transport :
-            </label>
-
-            <select id="transport">
-
-                <option value="avion">
-                    ✈️ Avion
-                </option>
-
-                <option value="maritime">
-                    🚢 Maritime
-                </option>
-
-            </select>
-
-        </section>
-
-
-        <!-- ==========================================
+<!-- ==========================================
              TYPE DE MARCHANDISE
         ========================================== -->
 
-        <section class="bloc">
-
-            <h2>📦 Marchandise</h2>
-
-            <label for="marchandise">
-                Type de marchandise :
-            </label>
-
-            <select id="marchandise">
-
-                <option value="general">
-                    Marchandise générale
-                </option>
-
-                <option value="batterie">
-                    Marchandise avec batterie
-                </option>
-
-                <option value="poudre">
-                    Poudre / Liquide / Aimant
-                </option>
-
-            </select>
-
-        </section>
-
-
-        <!-- ==========================================
+<!-- ==========================================
              SERVICE AVION
         ========================================== -->
-
-        <section class="bloc" id="bloc-service">
-
-            <h2>⚡ Service avion</h2>
-
-            <label for="service">
-                Type de service :
-            </label>
-
-            <select id="service">
-
-                <option value="express">
-                    EXPRESS
-                </option>
-
-                <option value="normal">
-                    NORMAL
-                </option>
-
-            </select>
-
-        </section>
 
 <!-- ==========================================
      NOM DU PRODUIT
 ========================================== -->
 
-<section class="bloc">
-
-    <h2>📦 Nom du produit</h2>
-
-    <label for="nom-produit">
-        Nom du produit
-    </label>
-
-    <input
-        type="text"
-        id="nom-produit"
-        placeholder="Exemple : Bracelet Zodiac"
-    >
-
-</section>
-        
-        <!-- ==========================================
+<!-- ==========================================
              INFORMATIONS PRODUIT
         ========================================== -->
 
-        <section class="bloc" id="infos-produit">
+<!-- ==========================================
+             DIMENSIONS DU COLIS
+        ========================================== -->
 
-            <h2>🔎 INFORMATIONS PRODUIT</h2>
+<!-- ==========================================
+             POIDS
+        ========================================== -->
 
+<!-- ==========================================
+             PRIX MARCHANDISE
+        ========================================== -->
 
-            <!-- RECHERCHE -->
+<!-- ==========================================
+             TAUX DE CHANGE
+        ========================================== -->
 
-            <div class="recherche-produit">
+<!-- ==========================================
+             BOUTONS
+        ========================================== -->
 
-                <input
-                    type="text"
-                    id="recherche-produit"
-                    placeholder="🔎 Indiquez le produit ou collez un lien"
-                >
+<!-- ==========================================
+             RÉSULTAT
+        ========================================== -->
 
+<!-- FUTURE ZONE DE GESTION DES TRANSITAIRES -->
 
-                <button
-                    type="button"
-                    id="btnRechercheProduit">
+<div class="navigation-page" data-page="calcul"><section class="bloc" id="section-calcul">
+<h2>🚚 Mode d'expédition</h2>
+<label for="transport">
+                Choisir le transport :
+            </label>
+<select id="transport">
+<option value="avion">
+                    ✈️ Avion
+                </option>
+<option value="maritime">
+                    🚢 Maritime
+                </option>
+</select>
+</section><section class="bloc">
+<h2>📦 Marchandise</h2>
+<label for="marchandise">
+                Type de marchandise :
+            </label>
+<select id="marchandise">
+<option value="general">
+                    Marchandise générale
+                </option>
+<option value="batterie">
+                    Marchandise avec batterie
+                </option>
+<option value="poudre">
+                    Poudre / Liquide / Aimant
+                </option>
+</select>
+</section><section class="bloc" id="bloc-service">
+<h2>⚡ Service avion</h2>
+<label for="service">
+                Type de service :
+            </label>
+<select id="service">
+<option value="express">
+                    EXPRESS
+                </option>
+<option value="normal">
+                    NORMAL
+                </option>
+</select>
+</section><section class="bloc">
+<h2>📦 Nom du produit</h2>
+<label for="nom-produit">
+        Nom du produit
+    </label>
+<input id="nom-produit" placeholder="Exemple : Bracelet Zodiac" type="text"/>
+</section><section class="bloc">
+<h2>📏 Dimensions du colis</h2>
+<div class="champs">
+<div>
+<label for="hauteur">
+                        Hauteur (cm)
+                    </label>
+<input id="hauteur" min="0" step="0.01" type="number"/>
+</div>
+<div>
+<label for="longueur">
+                        Longueur (cm)
+                    </label>
+<input id="longueur" min="0" step="0.01" type="number"/>
+</div>
+<div>
+<label for="largeur">
+                        Largeur (cm)
+                    </label>
+<input id="largeur" min="0" step="0.01" type="number"/>
+</div>
+</div>
+</section><section class="bloc" id="bloc-poids">
+<h2>⚖️ Poids</h2>
+<label for="poids">
+
+                Poids réel (kg)
+
+            </label>
+<input id="poids" min="0" placeholder="Exemple : 8" step="0.01" type="number"/>
+</section><section class="bloc">
+<h2>💴 Prix de la marchandise</h2>
+<label for="prix-yuan">
+
+                Prix d'achat en Yuan
+
+            </label>
+<input id="prix-yuan" min="0" placeholder="Exemple : 500" step="0.01" type="number"/>
+</section><section class="bloc bouton-zone">
+<button id="calculer">
+
+                🧮 CALCULER
+
+            </button>
+<button id="btnDevis" onclick="ajouterDevis()" type="button">
+
+                📄 AJOUTER AU DEVIS
+
+            </button>
+<button id="btnReset" onclick="reinitialiser()" type="button">
+
+                🔄 RÉINITIALISER
+
+            </button>
+</section><section class="resultat">
+<h2>📊 Résultat</h2>
+<div id="resultats">
+<p>
+
+                    Remplissez les informations puis cliquez
+                    sur <strong>CALCULER</strong>.
+
+                </p>
+</div>
+</section></div><div class="navigation-page" data-page="infos" hidden="hidden"><section class="bloc" id="infos-produit">
+<h2>🔎 INFORMATIONS PRODUIT</h2>
+<!-- RECHERCHE -->
+<div class="recherche-produit">
+<input id="recherche-produit" placeholder="🔎 Indiquez le produit ou collez un lien" type="text"/>
+<button id="btnRechercheProduit" type="button">
 
                     🔎 RECHERCHER
 
                 </button>
-
-
-                <!-- CAPTURE -->
-
-                <label
-                    for="capture-produit"
-                    class="bouton-capture">
+<!-- CAPTURE -->
+<label class="bouton-capture" for="capture-produit">
 
                     📷 AJOUTER UNE CAPTURE
 
                 </label>
-
-
-                <input
-                    type="file"
-                    id="capture-produit"
-                    accept="image/*"
-                    style="display:none;"
-                >
-
-
-                <!-- APERÇU -->
-
-                <div id="apercu-capture"></div>
-
-
-                <!-- ÉTAT RECHERCHE -->
-
-                <div id="etat-recherche-produit"></div>
-
-            </div>
-
-
-            <!-- ======================================
+<input accept="image/*" id="capture-produit" style="display:none;" type="file"/>
+<!-- APERÇU -->
+<div id="apercu-capture"></div>
+<!-- ÉTAT RECHERCHE -->
+<div id="etat-recherche-produit"></div>
+</div>
+<!-- ======================================
                  RÉSULTAT RECHERCHE
             ======================================= -->
-
-            <div class="resultat-recherche-produit">
-
-
-                <small id="source-produit">
+<div class="resultat-recherche-produit">
+<small id="source-produit">
 
                     🌐 Source : —
 
                 </small>
-
-
-                <small id="produit-recherche-info">
+<small id="produit-recherche-info">
 
     📦 Produit recherché : —
 
 </small>
-
-                <small id="statut-recherche-info">
+<small id="statut-recherche-info">
 
     ℹ️ Statut : —
 
 </small>
-                
-                <small id="poids-recherche">
+<small id="poids-recherche">
 
                     ⚖️ Poids réel trouvé : —
 
                 </small>
-
-
-                <small id="dimensions-recherche">
+<small id="dimensions-recherche">
 
                     📏 Dimensions trouvées : —
 
                 </small>
-
-
-                <small id="poids-facturable-recherche">
+<small id="poids-facturable-recherche">
 
                     💰 Poids facturable : —
 
                 </small>
-
-
-                <!-- ==================================
+<!-- ==================================
                      EMBALLAGE
                 =================================== -->
-
-                <small id="emballage-recherche">
+<small id="emballage-recherche">
 
                     📦 EMBALLAGE : —
 
                 </small>
-
-
-                <small id="type-emballage-info">
+<small id="type-emballage-info">
 
                     🏷️ Type : —
 
                 </small>
-
-
-                <small id="poids-emballage-info">
+<small id="poids-emballage-info">
 
                     ⚖️ Poids emballage : —
 
                 </small>
-
-
-                <small id="dimensions-emballage-info">
+<small id="dimensions-emballage-info">
 
                     📏 Dimensions emballage : —
 
                 </small>
-
-
-                <!-- ==================================
+<!-- ==================================
                      CHOIX EMBALLAGE
                 =================================== -->
-
-                <div class="zone-choix-emballage">
-
-                    <label for="choix-emballage">
+<div class="zone-choix-emballage">
+<label for="choix-emballage">
 
                         📦 Choisir l'emballage :
 
                     </label>
-
-
-                    <select id="choix-emballage">
-
-                        <option value=""></option>
-                        
-                        <option value="auto">
+<select id="choix-emballage">
+<option value=""></option>
+<option value="auto">
                             🔄 Automatique
                         </option>
-
-                        <option value="petit-sachet">
+<option value="petit-sachet">
                             🛍️ Petit sachet
                         </option>
-
-                        <option value="sachet">
+<option value="sachet">
                             🛍️ Sachet
                         </option>
-
-                        <option value="enveloppe">
+<option value="enveloppe">
                             ✉️ Enveloppe
                         </option>
-
-                        <option value="petit-carton">
+<option value="petit-carton">
                             📦 Petit carton
                         </option>
-
-                        <option value="carton">
+<option value="carton">
                             📦 Carton
                         </option>
-
-                        <option value="grand-carton">
+<option value="grand-carton">
                             📦 Grand carton
                         </option>
-
-                    </select>
-
-                </div>
-
-
-                <small class="info-indicative">
+</select>
+</div>
+<small class="info-indicative">
 
                     📦 Informations indicatives :
                     vérifiez le poids et les dimensions
                     du colis avant l'expédition.
 
                 </small>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             DIMENSIONS DU COLIS
-        ========================================== -->
-
-        <section class="bloc">
-
-            <h2>📏 Dimensions du colis</h2>
-
-
-            <div class="champs">
-
-
-                <div>
-
-                    <label for="hauteur">
-                        Hauteur (cm)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="hauteur"
-                        min="0"
-                        step="0.01"
-                    >
-
-                </div>
-
-
-                <div>
-
-                    <label for="longueur">
-                        Longueur (cm)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="longueur"
-                        min="0"
-                        step="0.01"
-                    >
-
-                </div>
-
-
-                <div>
-
-                    <label for="largeur">
-                        Largeur (cm)
-                    </label>
-
-                    <input
-                        type="number"
-                        id="largeur"
-                        min="0"
-                        step="0.01"
-                    >
-
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             POIDS
-        ========================================== -->
-
-        <section class="bloc" id="bloc-poids">
-
-            <h2>⚖️ Poids</h2>
-
-
-            <label for="poids">
-
-                Poids réel (kg)
-
-            </label>
-
-
-            <input
-                type="number"
-                id="poids"
-                min="0"
-                step="0.01"
-                placeholder="Exemple : 8"
-            >
-
-        </section>
-
-
-        <!-- ==========================================
-             PRIX MARCHANDISE
-        ========================================== -->
-
-        <section class="bloc">
-
-            <h2>💴 Prix de la marchandise</h2>
-
-
-            <label for="prix-yuan">
-
-                Prix d'achat en Yuan
-
-            </label>
-
-
-            <input
-                type="number"
-                id="prix-yuan"
-                min="0"
-                step="0.01"
-                placeholder="Exemple : 500"
-            >
-
-        </section>
-
-
-        <!-- ==========================================
-             TAUX DE CHANGE
-        ========================================== -->
-
-        <section class="bloc" id="bloc-taux">
-
-            <h2>💱 Taux de change</h2>
-
-
-            <label for="taux-yuan">
+</div>
+</section></div><div class="navigation-page" data-page="transitaires" hidden="hidden"><section class="bloc zone-transitaires" id="gestion-transitaires">
+<h2>🚚 Gestion des transitaires</h2>
+<p>Cette rubrique accueillera la création des transitaires et la gestion de leurs tarifs personnalisés.</p>
+<p class="message-information">Les tarifs existants du calculateur restent inchangés pour le moment.</p>
+</section></div><div class="navigation-page" data-page="parametres" hidden="hidden"><section class="bloc" id="bloc-taux">
+<h2>💱 Taux de change</h2>
+<label for="taux-yuan">
 
                 1 Yuan = combien de AR ?
 
             </label>
-
-
-            <input
-                type="number"
-                id="taux-yuan"
-                min="0"
-                step="0.01"
-                value="670"
-            >
-
-
-            <div id="zone-taux-dollar">
-
-                <label for="taux-dollar">
+<input id="taux-yuan" min="0" step="0.01" type="number" value="670"/>
+<div id="zone-taux-dollar">
+<label for="taux-dollar">
 
                     1 Dollar = combien de AR ?
 
                 </label>
-
-
-                <input
-                    type="number"
-                    id="taux-dollar"
-                    min="0"
-                    step="0.01"
-                    placeholder="Exemple : 4500"
-                >
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             BOUTONS
-        ========================================== -->
-
-        <section class="bloc bouton-zone">
-
-
-            <button id="calculer">
-
-                🧮 CALCULER
-
-            </button>
-
-
-            <button
-                type="button"
-                id="btnDevis"
-                onclick="ajouterDevis()">
-
-                📄 AJOUTER AU DEVIS
-
-            </button>
-
-
-            <button
-                type="button"
-                id="btnReset"
-                onclick="reinitialiser()">
-
-                🔄 RÉINITIALISER
-
-            </button>
-
-
-        </section>
-
-
-        <!-- ==========================================
-             RÉSULTAT
-        ========================================== -->
-
-        <section class="resultat">
-
-            <h2>📊 Résultat</h2>
-
-
-            <div id="resultats">
-
-                <p>
-
-                    Remplissez les informations puis cliquez
-                    sur <strong>CALCULER</strong>.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- FUTURE ZONE DE GESTION DES TRANSITAIRES -->
-        <section class="bloc zone-transitaires" id="gestion-transitaires">
-            <h2>🚚 Gestion des transitaires</h2>
-            <p>Cette rubrique accueillera la création des transitaires et la gestion de leurs tarifs personnalisés.</p>
-            <p class="message-information">Les tarifs existants du calculateur restent inchangés pour le moment.</p>
-        </section>
-
-    </main>
-
+<input id="taux-dollar" min="0" placeholder="Exemple : 4500" step="0.01" type="number"/>
 </div>
+</section></div><div class="navigation-page" data-page="devis" hidden="hidden"><section class="bloc" id="bloc-devis">
+<h2>📄 DEVIS</h2>
+<div class="bloc-notes-devis" id="liste-devis">
+</div>
+<button id="btnEffacerDevis" onclick="effacerDevis()" type="button">
 
+        🗑️ EFFACER LES DEVIS
 
+    </button>
+<button id="btnCopierDevis" onclick="copierDevis()" type="button">
+
+        📋 COPIER LES DEVIS
+
+    </button>
+<button id="btnImprimerDevis" onclick="imprimerDevis()" type="button">
+
+        🖨️ IMPRIMER LES DEVIS
+
+    </button>
+</section></div></main>
+</div>
 <!-- ==========================================
      JAVASCRIPT
 ========================================== -->
-
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="script.js"></script>
-
 <!-- ==========================================
      SERVICE WORKER
 ========================================== -->
-
 <script>
 
 if ("serviceWorker" in navigator) {
@@ -647,74 +394,43 @@ if ("serviceWorker" in navigator) {
 }
 
 </script>
-
-
 <!-- ==========================================
      BOUTON DEVIS
 ========================================== -->
-
-<button
-    type="button"
-    id="btnAfficherDevis"
-    class="bouton-devis"
-    onclick="afficherMasquerDevis()">
-
-    📄 DEVIS
-
-</button>
-
 
 <!-- ==========================================
      BLOC-NOTES DES DEVIS
 ========================================== -->
 
-<section
-    class="bloc"
-    id="bloc-devis">
+<script>
+// Navigation entre les rubriques du menu latéral
+document.addEventListener("DOMContentLoaded", function () {
+    const liens = document.querySelectorAll(".lien-menu[data-page-target]");
+    const pages = document.querySelectorAll(".navigation-page[data-page]");
 
+    function afficherPage(nomPage) {
+        pages.forEach(function (page) {
+            const active = page.dataset.page === nomPage;
+            page.hidden = !active;
+        });
 
-    <h2>📄 DEVIS</h2>
+        liens.forEach(function (lien) {
+            const active = lien.dataset.pageTarget === nomPage;
+            lien.classList.toggle("actif", active);
+            lien.setAttribute("aria-current", active ? "page" : "false");
+        });
 
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    <div
-        id="liste-devis"
-        class="bloc-notes-devis">
-    </div>
+    liens.forEach(function (lien) {
+        lien.addEventListener("click", function (event) {
+            event.preventDefault();
+            afficherPage(lien.dataset.pageTarget);
+        });
+    });
 
-
-    <button
-        type="button"
-        id="btnEffacerDevis"
-        onclick="effacerDevis()">
-
-        🗑️ EFFACER LES DEVIS
-
-    </button>
-
-
-    <button
-        type="button"
-        id="btnCopierDevis"
-        onclick="copierDevis()">
-
-        📋 COPIER LES DEVIS
-
-    </button>
-
-
-    <button
-        type="button"
-        id="btnImprimerDevis"
-        onclick="imprimerDevis()">
-
-        🖨️ IMPRIMER LES DEVIS
-
-    </button>
-
-
-</section>
-
-
-</body>
-
+    afficherPage("calcul");
+});
+</script></body>
 </html>
