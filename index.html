@@ -97,20 +97,28 @@
 
 <!-- FUTURE ZONE DE GESTION DES TRANSITAIRES -->
 
-<div class="navigation-page" data-page="calcul"><section class="bloc" id="section-calcul">
-<h2>🚚 Mode d'expédition</h2>
-<label for="transport">
-                Choisir le transport :
-            </label>
-<select id="transport">
-<option value="avion">
-                    ✈️ Avion
-                </option>
-<option value="maritime">
-                    🚢 Maritime
-                </option>
-</select>
-</section><section class="bloc">
+<div class="navigation-page" data-page="calcul">
+
+<section class="bloc" id="section-calcul">
+    <h2>🚚 Mode d'expédition</h2>
+
+    <div class="choix-horizontal">
+        <button type="button" class="bouton-mode actif" data-transport="avion">
+            ✈️ AVION
+        </button>
+
+        <button type="button" class="bouton-mode" data-transport="maritime">
+            🚢 MARITIME
+        </button>
+    </div>
+
+    <select id="transport" class="select-technique">
+        <option value="avion">Avion</option>
+        <option value="maritime">Maritime</option>
+    </select>
+</section>      
+
+        <section class="bloc">
 <h2>📦 Marchandise</h2>
 <label for="marchandise">
                 Type de marchandise :
@@ -126,20 +134,26 @@
                     Poudre / Liquide / Aimant
                 </option>
 </select>
-</section><section class="bloc" id="bloc-service">
-<h2>⚡ Service avion</h2>
-<label for="service">
-                Type de service :
-            </label>
-<select id="service">
-<option value="express">
-                    EXPRESS
-                </option>
-<option value="normal">
-                    NORMAL
-                </option>
-</select>
-</section><section class="bloc">
+</section>
+        <section class="bloc" id="bloc-service">
+    <h2>⚡ Service avion</h2>
+
+    <div class="choix-horizontal">
+        <button type="button" class="bouton-service actif" data-service="express">
+            EXPRESS
+        </button>
+
+        <button type="button" class="bouton-service" data-service="normal">
+            NORMAL
+        </button>
+    </div>
+
+    <select id="service" class="select-technique">
+        <option value="express">EXPRESS</option>
+        <option value="normal">NORMAL</option>
+    </select>
+</section>
+        <section class="bloc">
 <h2>📦 Nom du produit</h2>
 <label for="nom-produit">
         Nom du produit
@@ -430,7 +444,50 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    afficherPage("calcul");
+        afficherPage("calcul");
 });
-</script></body>
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const transport = document.getElementById("transport");
+    const service = document.getElementById("service");
+
+    if (!transport || !service) return;
+
+    function synchroniserBoutons() {
+        document.querySelectorAll("[data-transport]").forEach(function (b) {
+            b.classList.toggle("actif", b.dataset.transport === transport.value);
+        });
+
+        document.querySelectorAll("[data-service]").forEach(function (b) {
+            b.classList.toggle("actif", b.dataset.service === service.value);
+        });
+    }
+
+    document.querySelectorAll("[data-transport]").forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+            transport.value = bouton.dataset.transport;
+            transport.dispatchEvent(new Event("change", { bubbles: true }));
+            synchroniserBoutons();
+        });
+    });
+
+    document.querySelectorAll("[data-service]").forEach(function (bouton) {
+        bouton.addEventListener("click", function () {
+            service.value = bouton.dataset.service;
+            service.dispatchEvent(new Event("change", { bubbles: true }));
+            synchroniserBoutons();
+        });
+    });
+
+    transport.addEventListener("change", synchroniserBoutons);
+    service.addEventListener("change", synchroniserBoutons);
+
+    synchroniserBoutons();
+});
+</script>
+
+</body>
 </html>
