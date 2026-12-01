@@ -890,25 +890,3 @@ html {
         font-size: 14px;
     }
 }
-/* ==========================================
-   ADAPTATION DES BOUTONS SUR PETIT ÉCRAN
-========================================== */
-
-@media (max-width: 1000px) {
-
-    .choix-horizontal {
-        gap: 6px;
-        width: 100%;
-        min-width: 0;
-    }
-
-    .choix-horizontal button {
-        min-width: 0;
-        width: 50%;
-        flex: 1 1 0;
-        padding: 10px 4px;
-        font-size: 13px;
-        white-space: normal;
-    }
-
-}
