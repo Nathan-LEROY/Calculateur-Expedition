@@ -600,8 +600,102 @@ select {
     object-fit: contain;
 }
 
-    
-  
+
+/* ==========================================
+   NOUVELLE INTERFACE AVEC MENU LATÉRAL
+   À AJOUTER À LA FIN DE style.css
+   ========================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 20px;
+}
+
+.application {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 22px;
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto 25px;
+    align-items: start;
+}
+
+.application > .entete-interne {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 18px 22px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.application > .entete-interne h1 {
+    margin: 0 0 6px;
+    color: #1b5e20;
+    font-size: 25px;
+}
+
+.application > .entete-interne p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+}
+
+.menu-lateral {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 12px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+.menu-lateral-titre {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eeeeee;
+    color: #1b5e20;
+}
+
+.menu-lateral-titre > span {
+    font-size: 28px;
+}
+
+.menu-lateral-titre strong,
+.menu-lateral-titre small {
+    display: block;
+}
+
+.menu-lateral-titre strong {
+    font-size: 14px;
+    letter-spacing: 0.7px;
+}
+
+.menu-lateral-titre small {
+    margin-top: 3px;
+    color: #777;
+    font-size: 12px;
+}
+
+.lien-menu {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 10px;
     color: #333333;
     font-size: 14px;
     font-weight: 600;
@@ -710,4 +804,18 @@ select {
     .menu-lateral {
         grid-template-columns: 1fr;
     }
+}
+
+/* Navigation par rubriques : une seule page visible à la fois */
+.navigation-page[hidden] {
+    display: none !important;
+}
+
+.navigation-page:not([hidden]) {
+    display: block;
+    width: 100%;
+}
+
+.lien-menu {
+    cursor: pointer;
 }
