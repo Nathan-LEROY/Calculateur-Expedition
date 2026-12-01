@@ -2,13 +2,11 @@
 // CALCULATEUR D'EXPÉDITION
 // ==========================================
 
-
 // ==========================================
 // PARAMÈTRES
 // ==========================================
 
 const TAUX_YUAN_AR_DEFAUT = 670;
-
 
 // ==========================================
 // URL DU WORKER
@@ -16,7 +14,6 @@ const TAUX_YUAN_AR_DEFAUT = 670;
 
 const URL_WORKER =
     "https://calculateur-expedition-api.jjandrianarivony.workers.dev/";
-
 
 // ==========================================
 // TARIFS AVION
@@ -1462,30 +1459,35 @@ console.log(
 );
 
             if (
-                emballageChoisi === "auto"
-            ) {
+    emballageChoisi === "auto"
+) {
 
-                emballageChoisi =
-                    window.typeEmballageAuto ||
-                    "carton";
+    emballageChoisi =
+        window.typeEmballageAuto !== undefined &&
+        window.typeEmballageAuto !== null
+            ? window.typeEmballageAuto
+            : "carton";
 
-            }
-
-
+}
             window.typeEmballageAuto =
                 emballageChoisi;
-
 
             calculerInformationsEmballage(
                 emballageChoisi
             );
 
+            const dimensionsDisponibles =
+    hauteur &&
+    longueur &&
+    largeur &&
+    parseFloat(hauteur.value) > 0 &&
+    parseFloat(longueur.value) > 0 &&
+    parseFloat(largeur.value) > 0;
 
-            const poidsFacturable =
-                calculerPoidsFacturable(
-                    emballageChoisi
-                );
-
+const poidsFacturable =
+    dimensionsDisponibles
+        ? calculerPoidsFacturable(emballageChoisi)
+        : null;
 
             const poidsFacturableRecherche =
                 document.getElementById(
@@ -1498,12 +1500,12 @@ console.log(
             ) {
 
                 poidsFacturableRecherche.textContent =
-                    "💰 Poids facturable : " +
-                    poidsFacturable.toFixed(3) +
-                    " kg";
-
+    poidsFacturable !== null
+        ? "💰 Poids facturable : " +
+          poidsFacturable.toFixed(3) +
+          " kg"
+        : "💰 Poids facturable : Non calculable";
             }
-
         }
     );
 
