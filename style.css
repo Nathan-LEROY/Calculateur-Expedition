@@ -819,3 +819,52 @@ html {
 .lien-menu {
     cursor: pointer;
 }
+/* =====================================
+   BOUTONS HORIZONTAUX EXPÉDITION
+===================================== */
+
+.choix-horizontal {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin: 15px 0;
+}
+
+.choix-horizontal button {
+    flex: 1;
+    min-height: 55px;
+    border: 2px solid #d5dce3;
+    border-radius: 12px;
+    background: #f1f3f5;
+    color: #344054;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* BOUTON ACTIVÉ */
+
+.choix-horizontal button.actif {
+    background: #176B45;
+    border-color: #176B45;
+    color: white;
+    box-shadow: 0 3px 8px rgba(23, 107, 69, 0.25);
+}
+
+/* EFFET AU SURVOL */
+
+.choix-horizontal button:hover {
+    border-color: #176B45;
+}
+
+@media (max-width: 400px) {
+    .choix-horizontal {
+        gap: 8px;
+    }
+
+    .choix-horizontal button {
+        font-size: 14px;
+        padding: 10px 5px;
+    }
+}
