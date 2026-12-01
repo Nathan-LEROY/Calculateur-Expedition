@@ -415,14 +415,17 @@ if ("serviceWorker" in navigator) {
 <!-- ==========================================
      BLOC-NOTES DES DEVIS
 ========================================== -->
-
 <script>
 // Navigation entre les rubriques du menu latéral
 document.addEventListener("DOMContentLoaded", function () {
+
     const liens = document.querySelectorAll(".lien-menu[data-page-target]");
     const pages = document.querySelectorAll(".navigation-page[data-page]");
+    const boutonMenu = document.getElementById("btnMenuMobile");
+    const menuLateral = document.getElementById("menuLateral");
 
     function afficherPage(nomPage) {
+
         pages.forEach(function (page) {
             const active = page.dataset.page === nomPage;
             page.hidden = !active;
@@ -434,6 +437,13 @@ document.addEventListener("DOMContentLoaded", function () {
             lien.setAttribute("aria-current", active ? "page" : "false");
         });
 
+        // Fermer automatiquement le menu sur mobile
+        if (window.innerWidth <= 1000 && menuLateral && boutonMenu) {
+            menuLateral.classList.add("menu-ferme");
+            boutonMenu.textContent = "☰ MENU";
+            boutonMenu.setAttribute("aria-expanded", "false");
+        }
+
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -444,7 +454,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-        afficherPage("calcul");
+    afficherPage("calcul");
 });
 </script>
 
