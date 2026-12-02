@@ -297,30 +297,6 @@ if (selectTransitaire) {
     );
 
 }
-// ==========================================
-// INITIALISER LE SÉLECTEUR TRANSITAIRE
-// ==========================================
-
-if (selectTransitaire) {
-
-    afficherTransitaires();
-
-    selectTransitaire.addEventListener(
-        "change",
-        function () {
-
-            const idSelectionne =
-                selectTransitaire.value;
-
-            transitaireActif =
-                transitaires.find(function (transitaire) {
-                    return transitaire.id === idSelectionne;
-                }) || null;
-
-        }
-    );
-
-}
 
 // ==========================================
 // ENREGISTRER UN NOUVEAU TRANSITAIRE
