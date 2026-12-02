@@ -46,6 +46,8 @@ const service =
 const blocService =
     document.getElementById("bloc-service");
 
+const blocMarchandise = document.getElementById("bloc-marchandise");
+
 const blocPoids =
     document.getElementById("bloc-poids");
 
