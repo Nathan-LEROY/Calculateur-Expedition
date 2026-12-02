@@ -263,11 +263,19 @@ function supprimerTransitaire(id) {
             "💾 Enregistrer le transitaire";
     }
 
-    // Si le transitaire supprimé était sélectionné
-    if (transitaireActif && transitaireActif.id === id) {
-        transitaireActif = null;
-        selectTransitaire.value = "defaut";
-    }
+   // Si le transitaire supprimé était sélectionné
+if (transitaireActif && transitaireActif.id === id) {
+
+    transitaireActif = null;
+
+    selectTransitaire.value = "defaut";
+
+    // Mémoriser le retour aux tarifs par défaut
+    localStorage.setItem(
+        "calculateurTransitaireActifV1",
+        "defaut"
+    );
+}
 
     // Enregistrer et actualiser
     sauvegarderTransitaires();
