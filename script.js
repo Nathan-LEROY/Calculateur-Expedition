@@ -42,6 +42,9 @@ let transitaires = JSON.parse(
 
 let transitaireActif = null;
 
+// Identifiant du transitaire en cours de modification
+let transitaireEnModification = null;
+
 // Enregistrer les transitaires
 function sauvegarderTransitaires() {
     localStorage.setItem(
@@ -132,13 +135,80 @@ function afficherListeTransitaires() {
             <p>🚢 MARITIME : ${afficherTarif(tarifsMaritime)} $/m³</p>
         `;
 
+        // Bouton modifier
+const boutonModifier = document.createElement("button");
+
+boutonModifier.type = "button";
+boutonModifier.textContent = "✏️ Modifier";
+
+boutonModifier.addEventListener("click", function () {
+    modifierTransitaire(transitaire.id);
+});
+
+bloc.appendChild(boutonModifier);
+        
         listeTransitaires.appendChild(bloc);
 
     });
 
 }
+
 // ==========================================
-// AJOUTER UN NOUVEAU TRANSITAIRE
+// MODIFIER UN TRANSITAIRE
+// ==========================================
+
+function modifierTransitaire(id) {
+
+    const transitaire = transitaires.find(function (t) {
+        return t.id === id;
+    });
+
+    if (!transitaire) {
+        alert("Transitaire introuvable.");
+        return;
+    }
+
+    // Compatibilité ancienne et nouvelle structure
+    const tarifsAvion =
+        transitaire.tarifsAvion ||
+        transitaire.tarifs ||
+        {};
+
+    const tarifMaritimeActuel =
+        transitaire.tarifsMaritime
+            ? transitaire.tarifsMaritime.unique
+            : transitaire.tarifs
+                ? transitaire.tarifs.maritime
+                : "";
+
+    // Remplir le formulaire
+    nomNouveauTransitaire.value = transitaire.nom || "";
+
+    tarifExpress.value =
+        tarifsAvion.express ?? "";
+
+    tarifNormalGeneral.value =
+        tarifsAvion.normal_general ?? "";
+
+    tarifNormalBatterie.value =
+        tarifsAvion.normal_batterie ?? "";
+
+    tarifNormalPoudre.value =
+        tarifsAvion.normal_poudre ?? "";
+
+    tarifMaritime.value =
+        tarifMaritimeActuel ?? "";
+
+    // Activer le mode modification
+    transitaireEnModification = transitaire.id;
+
+    btnAjouterTransitaire.textContent =
+        "💾 Enregistrer les modifications";
+}
+
+
+// ==========================================
+// AJOUTER OU MODIFIER UN TRANSITAIRE
 // ==========================================
 
 function ajouterTransitaire() {
@@ -172,33 +242,77 @@ function ajouterTransitaire() {
         return;
     }
 
-    const nouveauTransitaire = {
-        id: Date.now().toString(),
-        nom: nom,
-
-        tarifsAvion: {
-            express: express,
-            normal_general: normalGeneral,
-            normal_batterie: normalBatterie,
-            normal_poudre: normalPoudre
-        },
-
-        tarifsMaritime: {
-            unique: maritime
-        }
+    // Créer la nouvelle structure des tarifs
+    const nouveauxTarifs = {
+        express: express,
+        normal_general: normalGeneral,
+        normal_batterie: normalBatterie,
+        normal_poudre: normalPoudre
     };
 
-    transitaires.push(nouveauTransitaire);
+    let transitaireEnregistre;
+
+    // ==========================================
+    // MODE MODIFICATION
+    // ==========================================
+
+    if (transitaireEnModification !== null) {
+
+        const index = transitaires.findIndex(function (t) {
+            return t.id === transitaireEnModification;
+        });
+
+        if (index === -1) {
+            alert("Transitaire introuvable.");
+            return;
+        }
+
+        transitaires[index].nom = nom;
+
+        transitaires[index].tarifsAvion = nouveauxTarifs;
+
+        transitaires[index].tarifsMaritime = {
+            unique: maritime
+        };
+
+        // Conserver le même identifiant
+        transitaireEnregistre = transitaires[index];
+
+        transitaireEnModification = null;
+
+    } else {
+
+        // ==========================================
+        // MODE AJOUT
+        // ==========================================
+
+        transitaireEnregistre = {
+            id: Date.now().toString(),
+            nom: nom,
+            tarifsAvion: nouveauxTarifs,
+            tarifsMaritime: {
+                unique: maritime
+            }
+        };
+
+        transitaires.push(transitaireEnregistre);
+    }
+
+    // ==========================================
+    // ENREGISTRER ET ACTUALISER
+    // ==========================================
 
     sauvegarderTransitaires();
 
     afficherTransitaires();
 
     afficherListeTransitaires();
-    
-    selectTransitaire.value = nouveauTransitaire.id;
-    transitaireActif = nouveauTransitaire;
 
+    selectTransitaire.value = transitaireEnregistre.id;
+
+    transitaireActif = transitaireEnregistre;
+
+    // Vider le formulaire
     nomNouveauTransitaire.value = "";
     tarifExpress.value = "";
     tarifNormalGeneral.value = "";
@@ -206,8 +320,13 @@ function ajouterTransitaire() {
     tarifNormalPoudre.value = "";
     tarifMaritime.value = "";
 
-    alert("Transitaire enregistré avec succès !");
+    // Réinitialiser le bouton
+    btnAjouterTransitaire.textContent =
+        "💾 Enregistrer le transitaire";
+
+    alert("Transitaire enregistré ou modifié avec succès !");
 }
+
 // ==========================================
 // ÉLÉMENTS HTML
 // ==========================================
