@@ -85,32 +85,51 @@ function afficherListeTransitaires() {
         return;
     }
 
+    listeTransitaires.innerHTML = "";
+
     if (transitaires.length === 0) {
         listeTransitaires.innerHTML =
             "<p>Aucun transitaire personnalisé enregistré.</p>";
         return;
     }
 
-    listeTransitaires.innerHTML = "";
-
     transitaires.forEach(function (transitaire) {
+
+        // Compatibilité ancienne et nouvelle structure
+        const tarifsAvion =
+            transitaire.tarifsAvion ||
+            transitaire.tarifs ||
+            {};
+
+        const tarifsMaritime =
+            transitaire.tarifsMaritime
+                ? transitaire.tarifsMaritime.unique
+                : transitaire.tarifs
+                    ? transitaire.tarifs.maritime
+                    : undefined;
+
+        function afficherTarif(valeur) {
+            return valeur !== undefined && valeur !== null
+                ? Number(valeur).toLocaleString("fr-FR")
+                : "Non renseigné";
+        }
 
         const bloc = document.createElement("div");
 
         bloc.className = "carte-transitaire";
 
         bloc.innerHTML = `
-            <h3>${transitaire.nom}</h3>
+            <h3>🚚 ${transitaire.nom}</h3>
 
-            <p>✈️ EXPRESS : ${transitaire.tarifsAvion.express.toLocaleString("fr-FR")} Ar/kg</p>
+            <p>✈️ EXPRESS : ${afficherTarif(tarifsAvion.express)} Ar/kg</p>
 
-            <p>✈️ NORMAL général : ${transitaire.tarifsAvion.normal_general.toLocaleString("fr-FR")} Ar/kg</p>
+            <p>✈️ NORMAL général : ${afficherTarif(tarifsAvion.normal_general)} Ar/kg</p>
 
-            <p>🔋 NORMAL batterie : ${transitaire.tarifsAvion.normal_batterie.toLocaleString("fr-FR")} Ar/kg</p>
+            <p>🔋 NORMAL batterie : ${afficherTarif(tarifsAvion.normal_batterie)} Ar/kg</p>
 
-            <p>📦 NORMAL poudre : ${transitaire.tarifsAvion.normal_poudre.toLocaleString("fr-FR")} Ar/kg</p>
+            <p>📦 NORMAL poudre : ${afficherTarif(tarifsAvion.normal_poudre)} Ar/kg</p>
 
-            <p>🚢 MARITIME : ${transitaire.tarifsMaritime.unique} $/m³</p>
+            <p>🚢 MARITIME : ${afficherTarif(tarifsMaritime)} $/m³</p>
         `;
 
         listeTransitaires.appendChild(bloc);
