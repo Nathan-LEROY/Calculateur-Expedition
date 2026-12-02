@@ -31,6 +31,25 @@ const TARIFS_MARITIME = {
 };
 
 // ==========================================
+// GESTION DES TRANSITAIRES
+// ==========================================
+
+const CLE_TRANSITAIRES = "calculateurTransitairesV1";
+
+let transitaires = JSON.parse(
+    localStorage.getItem(CLE_TRANSITAIRES) || "[]"
+);
+
+let transitaireActif = null;
+
+// Enregistrer les transitaires
+function sauvegarderTransitaires() {
+    localStorage.setItem(
+        CLE_TRANSITAIRES,
+        JSON.stringify(transitaires)
+    );
+}
+// ==========================================
 // ÉLÉMENTS HTML
 // ==========================================
 
