@@ -50,6 +50,31 @@ function sauvegarderTransitaires() {
     );
 }
 // ==========================================
+// AFFICHER LES TRANSITAIRES
+// ==========================================
+
+function afficherTransitaires() {
+
+    if (!selectTransitaire) {
+        return;
+    }
+
+    selectTransitaire.innerHTML =
+        '<option value="defaut">Tarifs par défaut</option>';
+
+    transitaires.forEach(function (transitaire) {
+
+        const option = document.createElement("option");
+
+        option.value = transitaire.id;
+        option.textContent = transitaire.nom;
+
+        selectTransitaire.appendChild(option);
+
+    });
+
+}
+// ==========================================
 // ÉLÉMENTS HTML
 // ==========================================
 
@@ -66,6 +91,10 @@ const blocService =
     document.getElementById("bloc-service");
 
 const blocMarchandise = document.getElementById("bloc-marchandise");
+
+// Sélecteur du transitaire
+const selectTransitaire =
+    document.getElementById("transitaire-selectionne");
 
 const blocPoids =
     document.getElementById("bloc-poids");
@@ -103,6 +132,30 @@ const resultats =
 const choixEmballage =
     document.getElementById("choix-emballage");
 
+// ==========================================
+// INITIALISER LE SÉLECTEUR TRANSITAIRE
+// ==========================================
+
+if (selectTransitaire) {
+
+    afficherTransitaires();
+
+    selectTransitaire.addEventListener(
+        "change",
+        function () {
+
+            const idSelectionne =
+                selectTransitaire.value;
+
+            transitaireActif =
+                transitaires.find(function (transitaire) {
+                    return transitaire.id === idSelectionne;
+                }) || null;
+
+        }
+    );
+
+}
 // ==========================================
 // AFFICHER / CACHER LES CHAMPS
 // ==========================================
