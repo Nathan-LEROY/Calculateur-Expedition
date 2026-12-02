@@ -1198,6 +1198,7 @@ function calculerAvion(
 
 }
 
+
 // ==========================================
 // CALCUL MARITIME
 // ==========================================
@@ -1210,58 +1211,21 @@ function calculerMaritime(
     const volume =
         calculerVolumeMaritime();
 
+    // Tarif unique pour toutes les marchandises
+    const tarif =
+        TARIFS_MARITIME.unique;
 
-    let tarif = 0;
+    const nomTarif =
+        "Toutes marchandises";
 
-    let nomTarif = "";
-
-
-    if (
-        marchandise.value === "general"
-    ) {
-
-        tarif =
-            TARIFS_MARITIME.general;
-
-        nomTarif =
-            "Marchandise générale";
-
-    }
-
-    else if (
-        marchandise.value === "batterie"
-    ) {
-
-        tarif =
-            TARIFS_MARITIME.batterie;
-
-        nomTarif =
-            "Marchandise avec batterie";
-
-    }
-
-    else {
-
-        resultats.innerHTML = `
-
-            <p>
-                ⚠️ Cette marchandise
-                n'est pas disponible
-                en transport maritime.
-            </p>
-
-        `;
-
-        return;
-
-    }
-
+    // ==========================================
+    // TAUX DOLLAR
+    // ==========================================
 
     const tauxDollarUtilise =
         parseFloat(
             tauxDollar?.value
         ) || 0;
-
 
     if (
         tauxDollarUtilise <= 0
@@ -1283,21 +1247,25 @@ function calculerMaritime(
 
     }
 
+    // ==========================================
+    // CALCUL DES FRAIS
+    // ==========================================
 
     const fraisDollar =
         volume *
         tarif;
 
-
     const fraisTransportAR =
         fraisDollar *
         tauxDollarUtilise;
-
 
     const total =
         fraisTransportAR +
         montantMarchandiseAR;
 
+    // ==========================================
+    // AFFICHAGE DES RÉSULTATS
+    // ==========================================
 
     resultats.innerHTML = `
 
@@ -1397,8 +1365,6 @@ function calculerMaritime(
     `;
 
 }
-
-
 // ==========================================
 // INITIALISATION TRANSPORT
 // ==========================================
