@@ -506,10 +506,19 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    transport.addEventListener("change", synchroniserBoutons);
-    service.addEventListener("change", synchroniserBoutons);
-
+    transport.addEventListener("change", function () {
     synchroniserBoutons();
+    mettreAJourTransport();
+});
+
+service.addEventListener("change", function () {
+    synchroniserBoutons();
+    mettreAJourTransport();
+});
+
+synchroniserBoutons();
+mettreAJourTransport();
+        
 });
 </script>
 
