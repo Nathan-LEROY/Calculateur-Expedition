@@ -1435,9 +1435,14 @@ function calculerMaritime(
     const volume =
         calculerVolumeMaritime();
 
-    // Tarif unique pour toutes les marchandises
-    const tarif =
-        TARIFS_MARITIME.unique;
+    // Tarif maritime du transitaire sélectionné ou tarif par défaut
+const tarifsMaritimeActifs =
+    transitaireActif && transitaireActif.tarifsMaritime
+        ? transitaireActif.tarifsMaritime
+        : TARIFS_MARITIME;
+
+const tarif =
+    tarifsMaritimeActifs.unique;
 
     const nomTarif =
         "Toutes marchandises";
