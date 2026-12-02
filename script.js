@@ -76,6 +76,49 @@ function afficherTransitaires() {
 }
 
 // ==========================================
+// AFFICHER LA LISTE DES TRANSITAIRES
+// ==========================================
+
+function afficherListeTransitaires() {
+
+    if (!listeTransitaires) {
+        return;
+    }
+
+    if (transitaires.length === 0) {
+        listeTransitaires.innerHTML =
+            "<p>Aucun transitaire personnalisé enregistré.</p>";
+        return;
+    }
+
+    listeTransitaires.innerHTML = "";
+
+    transitaires.forEach(function (transitaire) {
+
+        const bloc = document.createElement("div");
+
+        bloc.className = "carte-transitaire";
+
+        bloc.innerHTML = `
+            <h3>${transitaire.nom}</h3>
+
+            <p>✈️ EXPRESS : ${transitaire.tarifsAvion.express.toLocaleString("fr-FR")} Ar/kg</p>
+
+            <p>✈️ NORMAL général : ${transitaire.tarifsAvion.normal_general.toLocaleString("fr-FR")} Ar/kg</p>
+
+            <p>🔋 NORMAL batterie : ${transitaire.tarifsAvion.normal_batterie.toLocaleString("fr-FR")} Ar/kg</p>
+
+            <p>📦 NORMAL poudre : ${transitaire.tarifsAvion.normal_poudre.toLocaleString("fr-FR")} Ar/kg</p>
+
+            <p>🚢 MARITIME : ${transitaire.tarifsMaritime.unique} $/m³</p>
+        `;
+
+        listeTransitaires.appendChild(bloc);
+
+    });
+
+}
+// ==========================================
 // AJOUTER UN NOUVEAU TRANSITAIRE
 // ==========================================
 
