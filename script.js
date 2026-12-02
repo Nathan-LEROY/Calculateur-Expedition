@@ -493,7 +493,32 @@ if (selectTransitaire) {
     afficherTransitaires();
 
     afficherListeTransitaires();
-    
+
+    // Récupérer le dernier transitaire sélectionné
+    const dernierTransitaire =
+        localStorage.getItem("calculateurTransitaireActifV1");
+
+    // Restaurer le dernier choix
+    const transitaireMemorise =
+        transitaires.find(function (transitaire) {
+            return transitaire.id === dernierTransitaire;
+        });
+
+    if (transitaireMemorise) {
+
+        selectTransitaire.value = transitaireMemorise.id;
+
+        transitaireActif = transitaireMemorise;
+
+    } else {
+
+        selectTransitaire.value = "defaut";
+
+        transitaireActif = null;
+
+    }
+
+    // Enregistrer chaque nouveau choix
     selectTransitaire.addEventListener(
         "change",
         function () {
@@ -505,6 +530,11 @@ if (selectTransitaire) {
                 transitaires.find(function (transitaire) {
                     return transitaire.id === idSelectionne;
                 }) || null;
+
+            localStorage.setItem(
+                "calculateurTransitaireActifV1",
+                idSelectionne
+            );
 
         }
     );
