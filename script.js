@@ -1190,9 +1190,10 @@ function calculerAvion(
     montantMarchandiseAR
 ) {
 
-        // Tarifs du transitaire sélectionné ou tarifs par défaut
-    const tarifsAvionActifs = transitaireActif
-        ? transitaireActif.tarifs
+        // Tarifs avion du transitaire sélectionné ou tarifs par défaut
+const tarifsAvionActifs =
+    transitaireActif && transitaireActif.tarifsAvion
+        ? transitaireActif.tarifsAvion
         : TARIFS_AVION;
     
     const poidsProduit =
