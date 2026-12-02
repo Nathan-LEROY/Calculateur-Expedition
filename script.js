@@ -145,9 +145,23 @@ boutonModifier.addEventListener("click", function () {
     modifierTransitaire(transitaire.id);
 });
 
+// Ajouter le bouton Modifier
 bloc.appendChild(boutonModifier);
-        
-        listeTransitaires.appendChild(bloc);
+
+// Bouton supprimer
+const boutonSupprimer = document.createElement("button");
+
+boutonSupprimer.type = "button";
+boutonSupprimer.textContent = "🗑️ Supprimer";
+
+boutonSupprimer.addEventListener("click", function () {
+    supprimerTransitaire(transitaire.id);
+});
+
+bloc.appendChild(boutonSupprimer);
+
+// Ajouter la carte à la liste
+listeTransitaires.appendChild(bloc);
 
     });
 
@@ -206,7 +220,64 @@ function modifierTransitaire(id) {
         "💾 Enregistrer les modifications";
 }
 
+// ==========================================
+// SUPPRIMER UN TRANSITAIRE
+// ==========================================
 
+function supprimerTransitaire(id) {
+
+    const confirmation = confirm(
+        "Voulez-vous vraiment supprimer ce transitaire ?"
+    );
+
+    if (!confirmation) {
+        return;
+    }
+
+    // Rechercher le transitaire
+    const index = transitaires.findIndex(function (t) {
+        return t.id === id;
+    });
+
+    if (index === -1) {
+        alert("Transitaire introuvable.");
+        return;
+    }
+
+    // Supprimer le transitaire
+    transitaires.splice(index, 1);
+
+    // Si le transitaire supprimé était en modification
+    if (transitaireEnModification === id) {
+
+        transitaireEnModification = null;
+
+        nomNouveauTransitaire.value = "";
+        tarifExpress.value = "";
+        tarifNormalGeneral.value = "";
+        tarifNormalBatterie.value = "";
+        tarifNormalPoudre.value = "";
+        tarifMaritime.value = "";
+
+        btnAjouterTransitaire.textContent =
+            "💾 Enregistrer le transitaire";
+    }
+
+    // Si le transitaire supprimé était sélectionné
+    if (transitaireActif && transitaireActif.id === id) {
+        transitaireActif = null;
+        selectTransitaire.value = "defaut";
+    }
+
+    // Enregistrer et actualiser
+    sauvegarderTransitaires();
+
+    afficherTransitaires();
+
+    afficherListeTransitaires();
+
+    alert("Transitaire supprimé avec succès !");
+}
 // ==========================================
 // AJOUTER OU MODIFIER UN TRANSITAIRE
 // ==========================================
