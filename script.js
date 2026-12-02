@@ -303,132 +303,17 @@ if (selectTransitaire) {
 }
 
 // ==========================================
-// ENREGISTRER UN NOUVEAU TRANSITAIRE
+// BOUTON ENREGISTRER TRANSITAIRE
 // ==========================================
 
-const boutonAjouterTransitaire =
-    document.getElementById("btn-ajouter-transitaire");
+if (btnAjouterTransitaire) {
 
-const listeTransitaires =
-    document.getElementById("liste-transitaires");
-
-function afficherListeTransitaires() {
-
-    if (!listeTransitaires) return;
-
-    listeTransitaires.innerHTML = "";
-
-    if (transitaires.length === 0) {
-        listeTransitaires.textContent =
-            "Aucun transitaire personnalisé enregistré.";
-        return;
-    }
-
-    transitaires.forEach(function (transitaire) {
-
-        const bloc = document.createElement("div");
-
-        const titre = document.createElement("h3");
-        titre.textContent = "🚚 " + transitaire.nom;
-
-        const tarifs = document.createElement("p");
-
-        tarifs.textContent =
-            "EXPRESS : " + transitaire.tarifs.express +
-            " Ar/kg | NORMAL général : " +
-            transitaire.tarifs.normal_general +
-            " Ar/kg | NORMAL batterie : " +
-            transitaire.tarifs.normal_batterie +
-            " Ar/kg | NORMAL poudre : " +
-            transitaire.tarifs.normal_poudre +
-            " Ar/kg | Maritime : " +
-            transitaire.tarifs.maritime + " $/m³";
-
-        bloc.appendChild(titre);
-        bloc.appendChild(tarifs);
-
-        listeTransitaires.appendChild(bloc);
-
-    });
+    btnAjouterTransitaire.addEventListener(
+        "click",
+        ajouterTransitaire
+    );
 
 }
-
-if (boutonAjouterTransitaire) {
-
-    boutonAjouterTransitaire.addEventListener("click", function () {
-
-        const nom = document
-            .getElementById("nom-nouveau-transitaire")
-            .value.trim();
-
-        const express = Number(
-            document.getElementById("tarif-express").value
-        );
-
-        const normalGeneral = Number(
-            document.getElementById("tarif-normal-general").value
-        );
-
-        const normalBatterie = Number(
-            document.getElementById("tarif-normal-batterie").value
-        );
-
-        const normalPoudre = Number(
-            document.getElementById("tarif-normal-poudre").value
-        );
-
-        const maritime = Number(
-            document.getElementById("tarif-maritime").value
-        );
-
-        if (
-            !nom ||
-            express <= 0 ||
-            normalGeneral <= 0 ||
-            normalBatterie <= 0 ||
-            normalPoudre <= 0 ||
-            maritime <= 0
-        ) {
-            alert("Veuillez remplir le nom et les 5 tarifs avec des valeurs positives.");
-            return;
-        }
-
-        const nouveauTransitaire = {
-            id: "transitaire-" + Date.now(),
-            nom: nom,
-            tarifs: {
-                express: express,
-                normal_general: normalGeneral,
-                normal_batterie: normalBatterie,
-                normal_poudre: normalPoudre,
-                maritime: maritime
-            }
-        };
-
-        transitaires.push(nouveauTransitaire);
-
-        sauvegarderTransitaires();
-
-        afficherTransitaires();
-        afficherListeTransitaires();
-
-        selectTransitaire.value = nouveauTransitaire.id;
-        transitaireActif = nouveauTransitaire;
-
-        document.getElementById("nom-nouveau-transitaire").value = "";
-        document.getElementById("tarif-express").value = "";
-        document.getElementById("tarif-normal-general").value = "";
-        document.getElementById("tarif-normal-batterie").value = "";
-        document.getElementById("tarif-normal-poudre").value = "";
-        document.getElementById("tarif-maritime").value = "";
-
-        alert("Transitaire enregistré avec succès !");
-
-    });
-
-}
-
-afficherListeTransitaires();
 
 // ==========================================
 // AFFICHER / CACHER LES CHAMPS
