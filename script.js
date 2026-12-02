@@ -1190,6 +1190,11 @@ function calculerAvion(
     montantMarchandiseAR
 ) {
 
+        // Tarifs du transitaire sélectionné ou tarifs par défaut
+    const tarifsAvionActifs = transitaireActif
+        ? transitaireActif.tarifs
+        : TARIFS_AVION;
+    
     const poidsProduit =
         parseFloat(
             poids?.value
@@ -1232,7 +1237,7 @@ function calculerAvion(
 
     if (service.value === "express") {
 
-        tarif = TARIFS_AVION.express;
+        tarif = tarifsAvionActifs.express;
 
         nomTarif = "EXPRESS - Toutes marchandises";
 
@@ -1250,7 +1255,7 @@ function calculerAvion(
 
         if (marchandise.value === "general") {
 
-            tarif = TARIFS_AVION.normal_general;
+            tarif = tarifsAvionActifs.normal_general;
 
             nomTarif = "Marchandise générale - NORMAL";
 
@@ -1262,7 +1267,7 @@ function calculerAvion(
 
         else if (marchandise.value === "batterie") {
 
-            tarif = TARIFS_AVION.normal_batterie;
+            tarif = tarifsAvionActifs.normal_batterie;
 
             nomTarif = "Marchandise avec batterie - NORMAL";
 
@@ -1274,7 +1279,7 @@ function calculerAvion(
 
         else if (marchandise.value === "poudre") {
 
-            tarif = TARIFS_AVION.normal_poudre;
+            tarif = tarifsAvionActifs.normal_poudre;
 
             nomTarif = "Poudre / Liquide / Aimant - NORMAL";
 
@@ -1416,7 +1421,6 @@ function calculerAvion(
     `;
 
 }
-
 
 // ==========================================
 // CALCUL MARITIME
