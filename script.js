@@ -175,6 +175,8 @@ function ajouterTransitaire() {
 
     afficherTransitaires();
 
+    afficherListeTransitaires();
+    
     selectTransitaire.value = nouveauTransitaire.id;
     transitaireActif = nouveauTransitaire;
 
@@ -281,6 +283,8 @@ if (selectTransitaire) {
 
     afficherTransitaires();
 
+    afficherListeTransitaires();
+    
     selectTransitaire.addEventListener(
         "change",
         function () {
