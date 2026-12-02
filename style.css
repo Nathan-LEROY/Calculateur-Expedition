@@ -1026,3 +1026,11 @@ html {
         display: flex;
     }
 }
+@media (max-width: 1000px) {
+    #btnMenuMobile {
+        position: relative;
+        z-index: 2100;
+        color: white;
+        background: #176B45;
+    }
+}
