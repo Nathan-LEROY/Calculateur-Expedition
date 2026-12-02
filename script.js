@@ -962,7 +962,6 @@ if (boutonCalculer) {
 
 }
 
-
 // ==========================================
 // CALCUL AVION
 // ==========================================
@@ -976,29 +975,26 @@ function calculerAvion(
         parseFloat(
             poids?.value
         ) || 0;
-    
-const typeEmballageAuto =
-    window.typeEmballageAuto !== undefined &&
-    window.typeEmballageAuto !== null
-        ? window.typeEmballageAuto
-        : "carton";
-    
+
+    const typeEmballageAuto =
+        window.typeEmballageAuto !== undefined &&
+        window.typeEmballageAuto !== null
+            ? window.typeEmballageAuto
+            : "carton";
+
     const poidsEmballage =
         obtenirPoidsEmballage(
             typeEmballageAuto
         );
 
-
     const poidsReel =
         poidsProduit +
         poidsEmballage;
-
 
     const poidsVolumetrique =
         calculerPoidsVolumetrique(
             typeEmballageAuto
         );
-
 
     const poidsFacturable =
         Math.max(
@@ -1006,102 +1002,102 @@ const typeEmballageAuto =
             poidsVolumetrique
         );
 
-
     let tarif = 0;
-
     let nomTarif = "";
-
     let jourDepart = "";
-
     let delai = "";
 
+    // ==========================================
+    // SERVICE EXPRESS
+    // ==========================================
 
-    if (
-        marchandise.value === "general"
-    ) {
+    if (service.value === "express") {
 
-        if (
-            service.value === "express"
-        ) {
+        tarif = TARIFS_AVION.express;
 
-            tarif =
-                TARIFS_AVION.general_express;
+        nomTarif = "EXPRESS - Toutes marchandises";
 
-            nomTarif =
-                "Marchandise générale - EXPRESS";
+        jourDepart = "Tous les lundis et jeudis";
 
-            jourDepart =
-                "Tous les lundis et jeudis";
+        delai = "3 à 5 jours";
 
-            delai =
-                "3 à 5 jours";
+    }
+
+    // ==========================================
+    // SERVICE NORMAL
+    // ==========================================
+
+    else if (service.value === "normal") {
+
+        if (marchandise.value === "general") {
+
+            tarif = TARIFS_AVION.normal_general;
+
+            nomTarif = "Marchandise générale - NORMAL";
+
+            jourDepart = "Tous les lundis";
+
+            delai = "7 à 10 jours";
+
+        }
+
+        else if (marchandise.value === "batterie") {
+
+            tarif = TARIFS_AVION.normal_batterie;
+
+            nomTarif = "Marchandise avec batterie - NORMAL";
+
+            jourDepart = "Tous les jeudis";
+
+            delai = "15 jours";
+
+        }
+
+        else if (marchandise.value === "poudre") {
+
+            tarif = TARIFS_AVION.normal_poudre;
+
+            nomTarif = "Poudre / Liquide / Aimant - NORMAL";
+
+            jourDepart = "Tous les jeudis";
+
+            delai = "10 à 15 jours";
 
         }
 
         else {
 
-            tarif =
-                TARIFS_AVION.general_normal;
+            alert("Veuillez sélectionner une marchandise valide.");
 
-            nomTarif =
-                "Marchandise générale - NORMAL";
-
-            jourDepart =
-                "Tous les lundis";
-
-            delai =
-                "7 à 10 jours";
+            return;
 
         }
 
     }
 
-    else if (
-        marchandise.value === "batterie"
-    ) {
+    else {
 
-        tarif =
-            TARIFS_AVION.batterie;
+        alert("Veuillez sélectionner un service valide.");
 
-        nomTarif =
-            "Marchandise avec batterie";
-
-        jourDepart =
-            "Tous les jeudis";
-
-        delai =
-            "15 jours";
+        return;
 
     }
 
-    else if (
-        marchandise.value === "poudre"
-    ) {
-
-        tarif =
-            TARIFS_AVION.poudre;
-
-        nomTarif =
-            "Poudre / Liquide / Aimant";
-
-        jourDepart =
-            "Tous les jeudis";
-
-        delai =
-            "10 à 15 jours";
-
-    }
-
+    // ==========================================
+    // CALCUL DES FRAIS
+    // ==========================================
 
     const fraisTransport =
         poidsFacturable *
         tarif;
 
-
     const total =
         fraisTransport +
         montantMarchandiseAR;
 
+    // ==========================================
+    // AFFICHAGE DES RÉSULTATS
+    // ==========================================
 
     resultats.innerHTML = `
 
@@ -1201,7 +1197,6 @@ const typeEmballageAuto =
     `;
 
 }
-
 
 // ==========================================
 // CALCUL MARITIME
