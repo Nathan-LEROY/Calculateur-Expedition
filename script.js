@@ -16,34 +16,19 @@ const URL_WORKER =
     "https://calculateur-expedition-api.jjandrianarivony.workers.dev/";
 
 // ==========================================
-// TARIFS AVION
+// TARIFS PAR DÉFAUT
 // ==========================================
 
 const TARIFS_AVION = {
-
-    general_express: 78800,
-
-    general_normal: 65800,
-
-    batterie: 128000,
-
-    poudre: 88000
-
+    express: 78800,
+    normal_general: 65800,
+    normal_batterie: 128000,
+    normal_poudre: 88000
 };
-
-
-// ==========================================
-// TARIFS MARITIME
-// ==========================================
 
 const TARIFS_MARITIME = {
-
-    general: 360,
-
-    batterie: 425
-
+    unique: 360
 };
-
 
 // ==========================================
 // ÉLÉMENTS HTML
