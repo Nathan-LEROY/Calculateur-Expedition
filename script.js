@@ -84,7 +84,6 @@ const resultats =
 const choixEmballage =
     document.getElementById("choix-emballage");
 
-
 // ==========================================
 // AFFICHER / CACHER LES CHAMPS
 // ==========================================
@@ -97,14 +96,25 @@ function mettreAJourTransport() {
 
     if (transport.value === "avion") {
 
+        // Afficher le service avion
         if (blocService) {
             blocService.style.display = "block";
         }
 
+        // Afficher ou cacher la marchandise selon le service
+        if (blocMarchandise) {
+            blocMarchandise.style.display =
+                service && service.value === "normal"
+                    ? "block"
+                    : "none";
+        }
+
+        // Afficher le poids
         if (blocPoids) {
             blocPoids.style.display = "block";
         }
 
+        // Cacher le taux dollar
         if (zoneTauxDollar) {
             zoneTauxDollar.style.display = "none";
         }
@@ -115,14 +125,22 @@ function mettreAJourTransport() {
 
     } else {
 
+        // Cacher le service avion
         if (blocService) {
             blocService.style.display = "none";
         }
 
+        // Cacher la marchandise
+        if (blocMarchandise) {
+            blocMarchandise.style.display = "none";
+        }
+
+        // Cacher le poids
         if (blocPoids) {
             blocPoids.style.display = "none";
         }
 
+        // Afficher le taux dollar
         if (zoneTauxDollar) {
             zoneTauxDollar.style.display = "block";
         }
@@ -131,11 +149,9 @@ function mettreAJourTransport() {
 
 }
 
-
 // ==========================================
 // CALCUL POIDS VOLUMÉTRIQUE
 // ==========================================
-
 function calculerPoidsVolumetrique(
     typeEmballage = "carton"
 ) {
