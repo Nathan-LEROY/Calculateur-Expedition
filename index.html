@@ -358,11 +358,93 @@
 
                 </small>
 </div>
-</section></div><div class="navigation-page" data-page="transitaires" hidden="hidden"><section class="bloc zone-transitaires" id="gestion-transitaires">
-<h2>🚚 Gestion des transitaires</h2>
-<p>Cette rubrique accueillera la création des transitaires et la gestion de leurs tarifs personnalisés.</p>
-<p class="message-information">Les tarifs existants du calculateur restent inchangés pour le moment.</p>
-</section></div><div class="navigation-page" data-page="parametres" hidden="hidden"><section class="bloc" id="bloc-taux">
+</section></div>
+        <div class="navigation-page" data-page="transitaires" hidden="hidden">
+
+    <section class="bloc zone-transitaires" id="gestion-transitaires">
+
+        <h2>🚚 Gestion des transitaires</h2>
+
+        <h3>➕ Ajouter un transitaire</h3>
+
+        <label for="nom-nouveau-transitaire">
+            Nom du transitaire :
+        </label>
+        <input
+            type="text"
+            id="nom-nouveau-transitaire"
+            placeholder="Ex : Transitaire A"
+        >
+
+        <h3>✈️ Tarifs avion</h3>
+
+        <label for="tarif-express">
+            EXPRESS — toutes marchandises (Ar/kg) :
+        </label>
+        <input
+            type="number"
+            id="tarif-express"
+            min="0"
+            placeholder="78800"
+        >
+
+        <label for="tarif-normal-general">
+            NORMAL — marchandise générale (Ar/kg) :
+        </label>
+        <input
+            type="number"
+            id="tarif-normal-general"
+            min="0"
+            placeholder="65800"
+        >
+
+        <label for="tarif-normal-batterie">
+            NORMAL — marchandise avec batterie (Ar/kg) :
+        </label>
+        <input
+            type="number"
+            id="tarif-normal-batterie"
+            min="0"
+            placeholder="128000"
+        >
+
+        <label for="tarif-normal-poudre">
+            NORMAL — poudre / liquide / aimant (Ar/kg) :
+        </label>
+        <input
+            type="number"
+            id="tarif-normal-poudre"
+            min="0"
+            placeholder="88000"
+        >
+
+        <h3>🚢 Tarif maritime</h3>
+
+        <label for="tarif-maritime">
+            Toutes marchandises ($/m³) :
+        </label>
+        <input
+            type="number"
+            id="tarif-maritime"
+            min="0"
+            placeholder="360"
+        >
+
+        <button type="button" id="btn-ajouter-transitaire">
+            💾 Enregistrer le transitaire
+        </button>
+
+    </section>
+
+    <section class="bloc">
+        <h2>📋 Liste des transitaires</h2>
+        <div id="liste-transitaires">
+            <p>Aucun transitaire personnalisé enregistré.</p>
+        </div>
+    </section>
+
+</div>
+        <div class="navigation-page" data-page="parametres" hidden="hidden"><section class="bloc" id="bloc-taux">
 <h2>💱 Taux de change</h2>
 <label for="taux-yuan">
 
@@ -378,7 +460,8 @@
                 </label>
 <input id="taux-dollar" min="0" placeholder="Exemple : 4500" step="0.01" type="number"/>
 </div>
-</section></div><div class="navigation-page" data-page="devis" hidden="hidden"><section class="bloc" id="bloc-devis">
+</section></div>
+        <div class="navigation-page" data-page="devis" hidden="hidden"><section class="bloc" id="bloc-devis">
 <h2>📄 DEVIS</h2>
 <div class="bloc-notes-devis" id="liste-devis">
 </div>
