@@ -1679,13 +1679,29 @@ function calculerMaritime(
         calculerVolumeMaritime();
 
     // Tarif maritime du transitaire sélectionné ou tarif par défaut
-const tarifsMaritimeActifs =
-    transitaireActif && transitaireActif.tarifsMaritime
-        ? transitaireActif.tarifsMaritime
-        : TARIFS_MARITIME;
+let tarif;
 
-const tarif =
-    tarifsMaritimeActifs.unique;
+if (transitaireActif) {
+
+    if (transitaireActif.tarifsMaritime) {
+
+        tarif = transitaireActif.tarifsMaritime.unique;
+
+    } else if (transitaireActif.tarifs) {
+
+        tarif = transitaireActif.tarifs.maritime;
+
+    } else {
+
+        tarif = TARIFS_MARITIME.unique;
+
+    }
+
+} else {
+
+    tarif = TARIFS_MARITIME.unique;
+
+}
 
     const nomTarif =
         "Toutes marchandises";
