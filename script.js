@@ -74,6 +74,76 @@ function afficherTransitaires() {
     });
 
 }
+
+// ==========================================
+// AJOUTER UN NOUVEAU TRANSITAIRE
+// ==========================================
+
+function ajouterTransitaire() {
+
+    const nom = nomNouveauTransitaire.value.trim();
+
+    const express = Number(tarifExpress.value);
+    const normalGeneral = Number(tarifNormalGeneral.value);
+    const normalBatterie = Number(tarifNormalBatterie.value);
+    const normalPoudre = Number(tarifNormalPoudre.value);
+    const maritime = Number(tarifMaritime.value);
+
+    if (!nom) {
+        alert("Veuillez saisir le nom du transitaire.");
+        return;
+    }
+
+    if (
+        tarifExpress.value === "" ||
+        tarifNormalGeneral.value === "" ||
+        tarifNormalBatterie.value === "" ||
+        tarifNormalPoudre.value === "" ||
+        tarifMaritime.value === "" ||
+        express <= 0 ||
+        normalGeneral <= 0 ||
+        normalBatterie <= 0 ||
+        normalPoudre <= 0 ||
+        maritime <= 0
+    ) {
+        alert("Veuillez saisir correctement les 5 tarifs.");
+        return;
+    }
+
+    const nouveauTransitaire = {
+        id: Date.now().toString(),
+        nom: nom,
+
+        tarifsAvion: {
+            express: express,
+            normal_general: normalGeneral,
+            normal_batterie: normalBatterie,
+            normal_poudre: normalPoudre
+        },
+
+        tarifsMaritime: {
+            unique: maritime
+        }
+    };
+
+    transitaires.push(nouveauTransitaire);
+
+    sauvegarderTransitaires();
+
+    afficherTransitaires();
+
+    selectTransitaire.value = nouveauTransitaire.id;
+    transitaireActif = nouveauTransitaire;
+
+    nomNouveauTransitaire.value = "";
+    tarifExpress.value = "";
+    tarifNormalGeneral.value = "";
+    tarifNormalBatterie.value = "";
+    tarifNormalPoudre.value = "";
+    tarifMaritime.value = "";
+
+    alert("Transitaire enregistré avec succès !");
+}
 // ==========================================
 // ÉLÉMENTS HTML
 // ==========================================
@@ -131,6 +201,34 @@ const resultats =
 
 const choixEmballage =
     document.getElementById("choix-emballage");
+
+// ==========================================
+// CHAMPS GESTION DES TRANSITAIRES
+// ==========================================
+
+const nomNouveauTransitaire =
+    document.getElementById("nom-nouveau-transitaire");
+
+const tarifExpress =
+    document.getElementById("tarif-express");
+
+const tarifNormalGeneral =
+    document.getElementById("tarif-normal-general");
+
+const tarifNormalBatterie =
+    document.getElementById("tarif-normal-batterie");
+
+const tarifNormalPoudre =
+    document.getElementById("tarif-normal-poudre");
+
+const tarifMaritime =
+    document.getElementById("tarif-maritime");
+
+const btnAjouterTransitaire =
+    document.getElementById("btn-ajouter-transitaire");
+
+const listeTransitaires =
+    document.getElementById("liste-transitaires");
 
 // ==========================================
 // INITIALISER LE SÉLECTEUR TRANSITAIRE
