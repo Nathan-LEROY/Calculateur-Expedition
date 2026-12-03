@@ -35,12 +35,15 @@
 }
 
 .logo-application {
-    flex: 0 0 auto;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .logo-application img {
     display: block;
-    width: 160px;
+    width: 320px;
     max-width: 100%;
     height: auto;
     object-fit: contain;
@@ -330,7 +333,6 @@ small {
 
     }
 
-
     .entete-application {
 
         padding: 15px;
@@ -342,7 +344,7 @@ small {
     }
 
     .logo-application img {
-    width: 110px;
+    width: 220px;
     max-width: 100%;
     height: auto;
 }
