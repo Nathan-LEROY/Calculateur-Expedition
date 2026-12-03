@@ -1987,7 +1987,10 @@ if (transitaireActif) {
         <p>
             🚢 Transport :
             <strong>
-                ${fraisDollar.toLocaleString("fr-FR")}
+                ${fraisDollar.toLocaleString("fr-FR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6
+})}
                 $
             </strong>
         </p>
