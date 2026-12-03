@@ -34,13 +34,17 @@
 
 }
 
-
 .logo-application {
-
-    font-size: 45px;
-
+    flex: 0 0 auto;
 }
 
+.logo-application img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 
 .entete-application h1 {
 
@@ -337,14 +341,12 @@ small {
 
     }
 
-
-    .logo-application {
-
-        font-size: 35px;
-
-    }
-
-
+    .logo-application img {
+    width: 110px;
+    max-width: 100%;
+    height: auto;
+}
+    
     .entete-application h1 {
 
         font-size: 22px;
