@@ -758,6 +758,54 @@ document.addEventListener("DOMContentLoaded", function () {
     verifierTailleEcran();
 
 });
+
+                </script>
+
+<script>
+// ==========================================
+// MODE SOMBRE
+// ==========================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bouton = document.getElementById("btnModeSombre");
+
+    if (!bouton) return;
+
+    // Restaurer le mode enregistré
+    const modeEnregistre = localStorage.getItem("calculateurExpeditionTheme");
+
+    if (modeEnregistre === "sombre") {
+        document.body.classList.add("mode-sombre");
+    }
+
+    function actualiserBouton() {
+        const modeActif = document.body.classList.contains("mode-sombre");
+
+        bouton.textContent = modeActif
+            ? "☀️ Mode clair"
+            : "🌙 Mode sombre";
+    }
+
+    actualiserBouton();
+
+    bouton.addEventListener("click", function () {
+
+        document.body.classList.toggle("mode-sombre");
+
+        const modeActif = document.body.classList.contains("mode-sombre");
+
+        localStorage.setItem(
+            "calculateurExpeditionTheme",
+            modeActif ? "sombre" : "clair"
+        );
+
+        actualiserBouton();
+
+    });
+
+});
 </script>
+
 </body>
 </html>
