@@ -1971,7 +1971,7 @@ if (transitaireActif) {
         <p>
             📐 Volume :
             <strong>
-                ${volume.toFixed(3)}
+                ${volume.toFixed(6)}
                 m³
             </strong>
         </p>
