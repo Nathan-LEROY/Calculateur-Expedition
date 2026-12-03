@@ -1046,3 +1046,24 @@ html {
         grid-template-columns: 1fr;
     }
 }
+/* ==========================================
+   BOUTON MODE SOMBRE
+   ========================================== */
+
+.bouton-mode-sombre {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 15px 10px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #f1f1f1;
+    color: #222;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bouton-mode-sombre:hover {
+    background: #ddd;
+}
