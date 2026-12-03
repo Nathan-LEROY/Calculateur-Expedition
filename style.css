@@ -1067,3 +1067,95 @@ html {
 .bouton-mode-sombre:hover {
     background: #ddd;
 }
+/* ==========================================
+   MODE SOMBRE - APPLICATION
+   ========================================== */
+
+body.mode-sombre {
+    background: #121212;
+    color: #eeeeee;
+}
+
+/* Blocs principaux */
+body.mode-sombre .bloc,
+body.mode-sombre .resultat {
+    background: #1e1e1e;
+    color: #eeeeee;
+    border-color: #383838;
+}
+
+/* Titres et textes */
+body.mode-sombre h1,
+body.mode-sombre h2,
+body.mode-sombre h3,
+body.mode-sombre label,
+body.mode-sombre p,
+body.mode-sombre small,
+body.mode-sombre strong {
+    color: #eeeeee;
+}
+
+/* Champs de saisie */
+body.mode-sombre input,
+body.mode-sombre select,
+body.mode-sombre textarea {
+    background: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+}
+
+/* Menus déroulants */
+body.mode-sombre select option {
+    background: #2b2b2b;
+    color: #ffffff;
+}
+
+/* Groupes dimensions et poids */
+body.mode-sombre .groupe-dimensions,
+body.mode-sombre .groupe-poids {
+    background: #292929;
+    border-color: #444444;
+}
+
+/* Résultats et informations */
+body.mode-sombre #resultats,
+body.mode-sombre .resultat-recherche-produit,
+body.mode-sombre .bloc-notes-devis {
+    background: #292929;
+    color: #eeeeee;
+}
+
+/* Menu latéral */
+body.mode-sombre .menu-lateral {
+    background: #1b1b1b;
+}
+
+/* Liens du menu */
+body.mode-sombre .lien-menu {
+    color: #eeeeee;
+}
+
+body.mode-sombre .lien-menu:hover,
+body.mode-sombre .lien-menu.actif {
+    background: #383838;
+    color: #ffffff;
+}
+
+/* Bouton mode sombre */
+body.mode-sombre .bouton-mode-sombre {
+    background: #383838;
+    color: #ffffff;
+    border-color: #555555;
+}
+
+/* Boutons généraux */
+body.mode-sombre button {
+    color: #ffffff;
+}
+
+/* Bordures */
+body.mode-sombre details,
+body.mode-sombre summary {
+    color: #eeeeee;
+    border-color: #444444;
+}
