@@ -1700,9 +1700,7 @@ const tarifsAvionActifs =
         );
 
     let tarif = 0;
-    let nomTarif = "";
-    let jourDepart = "";
-    let delai = "";
+let nomTarif = "";
 
     // ==========================================
     // SERVICE EXPRESS
@@ -1714,10 +1712,7 @@ const tarifsAvionActifs =
 
         nomTarif = "EXPRESS - Toutes marchandises";
 
-        jourDepart = "Tous les lundis et jeudis";
-
-        delai = "3 à 5 jours";
-
+        
     }
 
     // ==========================================
@@ -1732,10 +1727,7 @@ const tarifsAvionActifs =
 
             nomTarif = "Marchandise générale - NORMAL";
 
-            jourDepart = "Tous les lundis";
-
-            delai = "7 à 10 jours";
-
+            
         }
 
         else if (marchandise.value === "batterie") {
@@ -1744,10 +1736,7 @@ const tarifsAvionActifs =
 
             nomTarif = "Marchandise avec batterie - NORMAL";
 
-            jourDepart = "Tous les jeudis";
-
-            delai = "15 jours";
-
+            
         }
 
         else if (marchandise.value === "poudre") {
@@ -1755,11 +1744,7 @@ const tarifsAvionActifs =
             tarif = tarifsAvionActifs.normal_poudre;
 
             nomTarif = "Poudre / Liquide / Aimant - NORMAL";
-
-            jourDepart = "Tous les jeudis";
-
-            delai = "10 à 15 jours";
-
+            
         }
 
         else {
