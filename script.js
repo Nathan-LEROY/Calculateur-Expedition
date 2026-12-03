@@ -499,6 +499,28 @@ const tauxDollar =
 const zoneTauxDollar =
     document.getElementById("zone-taux-dollar");
 
+// ==========================================
+// CHAMPS TARIFS PAR DÉFAUT
+// ==========================================
+
+const defautExpress =
+    document.getElementById("defaut-express");
+
+const defautNormalGeneral =
+    document.getElementById("defaut-normal-general");
+
+const defautNormalBatterie =
+    document.getElementById("defaut-normal-batterie");
+
+const defautNormalPoudre =
+    document.getElementById("defaut-normal-poudre");
+
+const defautMaritime =
+    document.getElementById("defaut-maritime");
+
+const btnEnregistrerTarifsDefaut =
+    document.getElementById("btn-enregistrer-tarifs-defaut");
+
 const boutonCalculer =
     document.getElementById("calculer");
 
@@ -536,6 +558,108 @@ const btnAjouterTransitaire =
 const listeTransitaires =
     document.getElementById("liste-transitaires");
 
+// ==========================================
+// AFFICHER LES TARIFS PAR DÉFAUT
+// ==========================================
+
+function afficherTarifsParDefaut() {
+
+    if (
+        !defautExpress ||
+        !defautNormalGeneral ||
+        !defautNormalBatterie ||
+        !defautNormalPoudre ||
+        !defautMaritime
+    ) {
+        return;
+    }
+
+    defautExpress.value = TARIFS_AVION.express;
+
+    defautNormalGeneral.value =
+        TARIFS_AVION.normal_general;
+
+    defautNormalBatterie.value =
+        TARIFS_AVION.normal_batterie;
+
+    defautNormalPoudre.value =
+        TARIFS_AVION.normal_poudre;
+
+    defautMaritime.value =
+        TARIFS_MARITIME.unique;
+
+}
+// ==========================================
+// ENREGISTRER LES TARIFS PAR DÉFAUT
+// ==========================================
+
+function enregistrerTarifsParDefaut() {
+
+    const express = Number(defautExpress.value);
+
+    const normalGeneral =
+        Number(defautNormalGeneral.value);
+
+    const normalBatterie =
+        Number(defautNormalBatterie.value);
+
+    const normalPoudre =
+        Number(defautNormalPoudre.value);
+
+    const maritime = Number(defautMaritime.value);
+
+    // Vérifier les tarifs
+    if (
+        !express || express <= 0 ||
+        !normalGeneral || normalGeneral <= 0 ||
+        !normalBatterie || normalBatterie <= 0 ||
+        !normalPoudre || normalPoudre <= 0 ||
+        !maritime || maritime <= 0
+    ) {
+
+        alert("Veuillez saisir des tarifs valides et supérieurs à zéro.");
+
+        return;
+    }
+
+    // Mettre à jour les tarifs actifs
+    TARIFS_AVION = {
+        express: express,
+        normal_general: normalGeneral,
+        normal_batterie: normalBatterie,
+        normal_poudre: normalPoudre
+    };
+
+    TARIFS_MARITIME = {
+        unique: maritime
+    };
+
+    // Sauvegarder dans le navigateur
+    localStorage.setItem(
+        CLE_TARIFS_DEFAUT,
+        JSON.stringify({
+            avion: TARIFS_AVION,
+            maritime: TARIFS_MARITIME
+        })
+    );
+
+    alert("Les tarifs par défaut ont été enregistrés avec succès !");
+
+}
+// ==========================================
+// BOUTON ENREGISTRER LES TARIFS PAR DÉFAUT
+// ==========================================
+
+if (btnEnregistrerTarifsDefaut) {
+
+    btnEnregistrerTarifsDefaut.addEventListener(
+        "click",
+        enregistrerTarifsParDefaut
+    );
+
+}
+// Afficher les tarifs par défaut au démarrage
+afficherTarifsParDefaut();
 // ==========================================
 // INITIALISER LE SÉLECTEUR TRANSITAIRE
 // ==========================================
