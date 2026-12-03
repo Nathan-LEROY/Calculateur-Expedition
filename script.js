@@ -1861,21 +1861,7 @@ let nomTarif = "";
                 AR
             </strong>
         </p>
-
-        <p>
-            📅 Départ :
-            <strong>
-                ${jourDepart}
-            </strong>
-        </p>
-
-        <p>
-            ⏱️ Délai :
-            <strong>
-                ${delai}
-            </strong>
-        </p>
-
+       
     `;
 
 }
@@ -2049,21 +2035,7 @@ if (transitaireActif) {
                 AR
             </strong>
         </p>
-
-        <p>
-            📅 Départ :
-            <strong>
-                Tous les vendredis
-            </strong>
-        </p>
-
-        <p>
-            ⏱️ Délai :
-            <strong>
-                45 à 60 jours
-            </strong>
-        </p>
-
+       
     `;
 
 }
@@ -2347,7 +2319,6 @@ function ajouterDevis() {
                 "\n"
             )
             .trim();
-
 
     if (
         numeroDevis === 1
