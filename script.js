@@ -135,8 +135,10 @@ function afficherListeTransitaires() {
     listeTransitaires.innerHTML = "";
 
     if (transitaires.length === 0) {
+
         listeTransitaires.innerHTML =
             "<p>Aucun transitaire personnalisé enregistré.</p>";
+
         return;
     }
 
@@ -156,18 +158,32 @@ function afficherListeTransitaires() {
                     : undefined;
 
         function afficherTarif(valeur) {
+
             return valeur !== undefined && valeur !== null
                 ? Number(valeur).toLocaleString("fr-FR")
                 : "Non renseigné";
+
         }
 
-        const bloc = document.createElement("div");
+        // Créer le panneau individuel
+        const bloc = document.createElement("details");
 
         bloc.className = "carte-transitaire";
 
-        bloc.innerHTML = `
-            <h3>🚚 ${transitaire.nom}</h3>
+        // Créer le bouton afficher / masquer
+        const titre = document.createElement("summary");
 
+        titre.textContent = "🚚 " + transitaire.nom;
+
+        bloc.appendChild(titre);
+
+        // Contenu du transitaire
+        const contenu = document.createElement("div");
+
+        contenu.className = "contenu-transitaire";
+
+        // Afficher les tarifs
+        contenu.innerHTML = `
             <p>✈️ EXPRESS : ${afficherTarif(tarifsAvion.express)} Ar/kg</p>
 
             <p>✈️ NORMAL général : ${afficherTarif(tarifsAvion.normal_general)} Ar/kg</p>
@@ -180,37 +196,44 @@ function afficherListeTransitaires() {
         `;
 
         // Bouton modifier
-const boutonModifier = document.createElement("button");
+        const boutonModifier = document.createElement("button");
 
-boutonModifier.type = "button";
-boutonModifier.textContent = "✏️ Modifier";
+        boutonModifier.type = "button";
 
-boutonModifier.addEventListener("click", function () {
-    modifierTransitaire(transitaire.id);
-});
+        boutonModifier.textContent = "✏️ Modifier";
 
-// Ajouter le bouton Modifier
-bloc.appendChild(boutonModifier);
+        boutonModifier.addEventListener("click", function () {
 
-// Bouton supprimer
-const boutonSupprimer = document.createElement("button");
+            modifierTransitaire(transitaire.id);
 
-boutonSupprimer.type = "button";
-boutonSupprimer.textContent = "🗑️ Supprimer";
+        });
 
-boutonSupprimer.addEventListener("click", function () {
-    supprimerTransitaire(transitaire.id);
-});
+        contenu.appendChild(boutonModifier);
 
-bloc.appendChild(boutonSupprimer);
+        // Bouton supprimer
+        const boutonSupprimer = document.createElement("button");
 
-// Ajouter la carte à la liste
-listeTransitaires.appendChild(bloc);
+        boutonSupprimer.type = "button";
+
+        boutonSupprimer.textContent = "🗑️ Supprimer";
+
+        boutonSupprimer.addEventListener("click", function () {
+
+            supprimerTransitaire(transitaire.id);
+
+        });
+
+        contenu.appendChild(boutonSupprimer);
+
+        // Ajouter le contenu au panneau
+        bloc.appendChild(contenu);
+
+        // Ajouter le panneau à la liste
+        listeTransitaires.appendChild(bloc);
 
     });
 
 }
-
 // ==========================================
 // MODIFIER UN TRANSITAIRE
 // ==========================================
