@@ -103,6 +103,17 @@
 <div class="navigation-page" data-page="calcul">
 
 <section class="bloc" id="section-calcul">
+
+         <section class="bloc">
+    
+    <label for="transitaire-selectionne">
+        Choisir le transitaire :
+    </label>
+
+    <select id="transitaire-selectionne">
+        <option value="defaut">Tarifs par défaut</option>
+    </select>    
+</section>
     
     <div class="choix-horizontal">
         <button type="button" class="bouton-mode actif" data-transport="avion">
@@ -116,18 +127,7 @@
 
     <input type="hidden" id="transport" value="avion">
 </section> 
-
-        <section class="bloc">
-    
-    <label for="transitaire-selectionne">
-        Choisir le transitaire :
-    </label>
-
-    <select id="transitaire-selectionne">
-        <option value="defaut">Tarifs par défaut</option>
-    </select>    
-</section>
-
+        
        <!-- SERVICE AVION -->
 <section class="bloc" id="bloc-service">
     <h2>⚡ Service avion</h2>
