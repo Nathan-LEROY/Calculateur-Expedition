@@ -15,20 +15,64 @@ const TAUX_YUAN_AR_DEFAUT = 670;
 const URL_WORKER =
     "https://calculateur-expedition-api.jjandrianarivony.workers.dev/";
 
+
 // ==========================================
 // TARIFS PAR DÉFAUT
 // ==========================================
 
-const TARIFS_AVION = {
+const CLE_TARIFS_DEFAUT =
+    "calculateurTarifsDefautV1";
+
+// Tarifs initiaux
+const TARIFS_AVION_INITIAUX = {
     express: 78800,
     normal_general: 65800,
     normal_batterie: 128000,
     normal_poudre: 88000
 };
 
-const TARIFS_MARITIME = {
+const TARIFS_MARITIME_INITIAUX = {
     unique: 360
 };
+
+// Charger les tarifs sauvegardés
+function chargerTarifsParDefaut() {
+
+    let tarifsEnregistres = null;
+
+    try {
+
+        tarifsEnregistres = JSON.parse(
+            localStorage.getItem(CLE_TARIFS_DEFAUT) || "null"
+        );
+
+    } catch (erreur) {
+
+        tarifsEnregistres = null;
+
+    }
+
+    return {
+
+        avion: {
+            ...TARIFS_AVION_INITIAUX,
+            ...(tarifsEnregistres?.avion || {})
+        },
+
+        maritime: {
+            ...TARIFS_MARITIME_INITIAUX,
+            ...(tarifsEnregistres?.maritime || {})
+        }
+
+    };
+}
+
+// Initialiser les tarifs actifs
+const tarifsDefautCharges = chargerTarifsParDefaut();
+
+let TARIFS_AVION = tarifsDefautCharges.avion;
+
+let TARIFS_MARITIME = tarifsDefautCharges.maritime;
 
 // ==========================================
 // GESTION DES TRANSITAIRES
