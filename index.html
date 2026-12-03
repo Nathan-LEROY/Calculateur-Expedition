@@ -163,37 +163,54 @@
         Nom du produit
     </label>
 <input id="nom-produit" placeholder="Exemple : Bracelet Zodiac" type="text"/>
-</section><section class="bloc">
+</section>
 
-<div class="champs">
-<div>
-<label for="hauteur">
-                        Hauteur (cm)
-                    </label>
-<input id="hauteur" min="0" step="0.01" type="number"/>
-</div>
-<div>
-<label for="longueur">
-                        Longueur (cm)
-                    </label>
-<input id="longueur" min="0" step="0.01" type="number"/>
-</div>
-<div>
-<label for="largeur">
-                        Largeur (cm)
-                    </label>
-<input id="largeur" min="0" step="0.01" type="number"/>
-</div>
-</div>
-</section><section class="bloc" id="bloc-poids">
+        <section class="bloc bloc-dimensions-poids">
 
-<label for="poids">
+    <h3>📦 Dimensions et poids</h3>
 
-                Poids réel (kg)
+    <div class="grille-dimensions-poids">
 
-            </label>
-<input id="poids" min="0" placeholder="Exemple : 8" step="0.01" type="number"/>
-</section><section class="bloc">
+        <!-- DIMENSIONS À GAUCHE -->
+        <div class="groupe-dimensions">
+
+            <div class="champ-mesure">
+                <label for="hauteur">Hauteur (cm)</label>
+                <input id="hauteur" min="0" step="0.01" type="number" placeholder="0">
+            </div>
+
+            <div class="champ-mesure">
+                <label for="longueur">Longueur (cm)</label>
+                <input id="longueur" min="0" step="0.01" type="number" placeholder="0">
+            </div>
+
+            <div class="champ-mesure">
+                <label for="largeur">Largeur (cm)</label>
+                <input id="largeur" min="0" step="0.01" type="number" placeholder="0">
+            </div>
+
+        </div>
+
+        <!-- POIDS RÉEL À DROITE -->
+        <div class="groupe-poids">
+
+            <label for="poids">Poids réel (kg)</label>
+
+            <input
+                id="poids"
+                min="0"
+                step="0.01"
+                type="number"
+                placeholder="Exemple : 8"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+                
+        <section class="bloc">
 
 <label for="prix-yuan">
 
