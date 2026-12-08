@@ -788,6 +788,7 @@ if (btnAjouterTransitaire) {
 
 }
 
+
 // ==========================================
 // AFFICHER / CACHER LES CHAMPS
 // ==========================================
@@ -797,6 +798,10 @@ function mettreAJourTransport() {
     if (!transport) {
         return;
     }
+
+    // Sélecteur réservé au transport maritime
+    const blocMarchandiseMaritime =
+        document.getElementById("bloc-marchandise-maritime");
 
     if (transport.value === "avion") {
 
@@ -811,6 +816,11 @@ function mettreAJourTransport() {
                 service && service.value === "normal"
                     ? "block"
                     : "none";
+        }
+
+        // Cacher le sélecteur maritime
+        if (blocMarchandiseMaritime) {
+            blocMarchandiseMaritime.hidden = true;
         }
 
         // Afficher le poids
@@ -834,9 +844,14 @@ function mettreAJourTransport() {
             blocService.style.display = "none";
         }
 
-        // Cacher la marchandise
+        // Cacher la marchandise avion
         if (blocMarchandise) {
             blocMarchandise.style.display = "none";
+        }
+
+        // Afficher le sélecteur maritime
+        if (blocMarchandiseMaritime) {
+            blocMarchandiseMaritime.hidden = false;
         }
 
         // Cacher le poids
@@ -1913,33 +1928,99 @@ function calculerMaritime(
     const volume =
         calculerVolumeMaritime();
 
-    // Tarif maritime du transitaire sélectionné ou tarif par défaut
-let tarif;
+    // Type de marchandise maritime sélectionné
+    const marchandiseMaritime =
+        document.getElementById("marchandise-maritime");
 
-if (transitaireActif) {
+    const typeMarchandise =
+        marchandiseMaritime
+            ? marchandiseMaritime.value
+            : "general";
 
-    if (transitaireActif.tarifsMaritime) {
+    // ==========================================
+    // SÉLECTION DU TARIF MARITIME
+    // ==========================================
 
-        tarif = transitaireActif.tarifsMaritime.unique;
+    let tarif;
+    let nomTarif;
 
-    } else if (transitaireActif.tarifs) {
+    if (typeMarchandise === "batterie") {
 
-        tarif = transitaireActif.tarifs.maritime;
+        nomTarif =
+            "Marchandise avec batterie";
+
+        if (
+            transitaireActif &&
+            transitaireActif.tarifsMaritime
+        ) {
+
+            tarif =
+                transitaireActif.tarifsMaritime.batterie;
+
+        }
 
     } else {
 
-        tarif = TARIFS_MARITIME.unique;
+        nomTarif =
+            "Marchandise générale";
+
+        if (
+            transitaireActif &&
+            transitaireActif.tarifsMaritime
+        ) {
+
+            tarif =
+                transitaireActif.tarifsMaritime.general ??
+                transitaireActif.tarifsMaritime.unique;
+
+        } else if (
+            transitaireActif &&
+            transitaireActif.tarifs
+        ) {
+
+            tarif =
+                transitaireActif.tarifs.maritime;
+
+        } else {
+
+            tarif =
+                TARIFS_MARITIME.unique;
+
+        }
 
     }
 
-} else {
+    // ==========================================
+    // VÉRIFICATION DU TARIF
+    // ==========================================
 
-    tarif = TARIFS_MARITIME.unique;
+    tarif = Number(tarif);
 
-}
+    if (
+        !Number.isFinite(tarif) ||
+        tarif <= 0
+    ) {
 
-    const nomTarif =
-        "Toutes marchandises";
+        resultats.innerHTML = `
+
+            <p>
+                ⚠️ Le tarif maritime pour
+                <strong>
+                    ${nomTarif}
+                </strong>
+                n'est pas renseigné.
+            </p>
+
+            <p>
+                Veuillez vérifier les tarifs
+                du transitaire sélectionné.
+            </p>
+
+        `;
+
+        return;
+
+    }
 
     // ==========================================
     // TAUX DOLLAR
@@ -2023,9 +2104,9 @@ if (transitaireActif) {
             🚢 Transport :
             <strong>
                 ${fraisDollar.toLocaleString("fr-FR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 6
-})}
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 6
+                })}
                 $
             </strong>
         </p>
@@ -2073,10 +2154,12 @@ if (transitaireActif) {
                 AR
             </strong>
         </p>
-       
+
     `;
 
 }
+
+
 // ==========================================
 // INITIALISATION TRANSPORT
 // ==========================================
