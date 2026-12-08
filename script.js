@@ -2273,17 +2273,15 @@ function reinitialiser() {
 
     if (resultats) {
         resultats.innerHTML = "";
-    }
-
+    } 
 
     window.typeEmballageAuto =
-        "carton";
+    "petit-sachet";
 
 
-    if (choixEmballage) {
-        choixEmballage.value = "auto";
-    }
-
+if (choixEmballage) {
+    choixEmballage.value = "petit-sachet";
+}
 
     const nomProduit =
         document.getElementById(
