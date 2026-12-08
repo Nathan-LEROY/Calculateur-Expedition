@@ -2157,8 +2157,6 @@ if (transport) {
     mettreAJourTransport();
 
 }
-
-
 // ==========================================
 // CHANGEMENT MANUEL EMBALLAGE
 // ==========================================
@@ -2169,73 +2167,57 @@ if (choixEmballage) {
         "change",
         function() {
 
-            let emballageChoisi =
+            const emballageChoisi =
                 choixEmballage.value;
 
             console.log(
-    "🔎 CHANGEMENT SELECT EMBALLAGE :",
-    choixEmballage.value
-);
+                "🔎 CHANGEMENT SELECT EMBALLAGE :",
+                emballageChoisi
+            );
 
-console.log(
-    "🔎 TYPE AUTO ACTUEL :",
-    window.typeEmballageAuto
-);
-
-            if (
-    emballageChoisi === "auto"
-) {
-
-    emballageChoisi =
-        window.typeEmballageAuto !== undefined &&
-        window.typeEmballageAuto !== null
-            ? window.typeEmballageAuto
-            : "carton";
-
-}
             window.typeEmballageAuto =
                 emballageChoisi;
 
+            // Actualiser les informations de l'emballage
             calculerInformationsEmballage(
                 emballageChoisi
             );
 
+            // Vérifier si les dimensions sont disponibles
             const dimensionsDisponibles =
-    hauteur &&
-    longueur &&
-    largeur &&
-    parseFloat(hauteur.value) > 0 &&
-    parseFloat(longueur.value) > 0 &&
-    parseFloat(largeur.value) > 0;
+                hauteur &&
+                longueur &&
+                largeur &&
+                parseFloat(hauteur.value) > 0 &&
+                parseFloat(longueur.value) > 0 &&
+                parseFloat(largeur.value) > 0;
 
-const poidsFacturable =
-    dimensionsDisponibles
-        ? calculerPoidsFacturable(emballageChoisi)
-        : null;
+            // Recalculer le poids facturable
+            const poidsFacturable =
+                dimensionsDisponibles
+                    ? calculerPoidsFacturable(emballageChoisi)
+                    : null;
 
             const poidsFacturableRecherche =
                 document.getElementById(
                     "poids-facturable-recherche"
                 );
 
-
-            if (
-                poidsFacturableRecherche
-            ) {
+            if (poidsFacturableRecherche) {
 
                 poidsFacturableRecherche.textContent =
-    poidsFacturable !== null
-        ? "💰 Poids facturable : " +
-          poidsFacturable.toFixed(3) +
-          " kg"
-        : "💰 Poids facturable : Non calculable";
+                    poidsFacturable !== null
+                        ? "💰 Poids facturable : " +
+                          poidsFacturable.toFixed(3) +
+                          " kg"
+                        : "💰 Poids facturable : Non calculable";
+
             }
+
         }
     );
 
 }
-
-
 // ==========================================
 // RÉINITIALISER
 // ==========================================
