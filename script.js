@@ -1243,12 +1243,7 @@ if (btnAppliquerEmballage) {
                 alert("Veuillez d'abord renseigner les dimensions du produit.");
                 return;
             }
-
-            if (poidsProduit <= 0) {
-                alert("Veuillez d'abord renseigner le poids du produit.");
-                return;
-            }
-
+           
             const marge =
                 obtenirMargeEmballage(type);
 
@@ -1256,18 +1251,39 @@ if (btnAppliquerEmballage) {
                 obtenirPoidsEmballage(type);
 
             // Calcul des dimensions finales du colis
-            const hauteurEmballage =
-                H + marge * 2;
+const hauteurEmballage =
+    H + marge * 2;
 
-            const longueurEmballage =
-                L + marge * 2;
+const longueurEmballage =
+    L + marge * 2;
 
-            const largeurEmballage =
-                l + marge * 2;
+const largeurEmballage =
+    l + marge * 2;
 
-            // Calcul du poids total du colis
-            const poidsTotal =
-                poidsProduit + poidsEmballage;
+// Calcul du poids volumétrique final
+const poidsVolumetriqueFinal =
+    (
+        hauteurEmballage *
+        longueurEmballage *
+        largeurEmballage
+    ) / 6000;
+
+// Vérifier si le poids actuel est une estimation volumétrique
+const poidsEstime =
+    window.poidsEstimeVolumetrique === true;
+
+// Calcul du poids réel emballé
+const poidsReelEmballage =
+    poidsEstime || poidsProduit <= 0
+        ? 0
+        : poidsProduit + poidsEmballage;
+
+// Poids facturable final
+const poidsTotal =
+    Math.max(
+        poidsReelEmballage,
+        poidsVolumetriqueFinal
+    );
 
             // Remplir les champs principaux
             hauteur.value =
@@ -1834,11 +1850,12 @@ const tarifsAvionActifs =
             : "petit-sachet";
 
     const poidsEmballage =
-        emballageDejaApplique
-            ? 0
-            : obtenirPoidsEmballage(
-                typeEmballageAuto
-            );
+    emballageDejaApplique ||
+    window.poidsEstimeVolumetrique === true
+        ? 0
+        : obtenirPoidsEmballage(
+            typeEmballageAuto
+        );
 
     const poidsReel =
         poidsProduit +
@@ -3948,11 +3965,32 @@ if (btnUtiliserDimensionsIA) {
             }
 
             if (largeur) {
-                largeur.value = laIA;
-            }
+    largeur.value = laIA;
+}
 
-            origineDimensions = "ia_estime";
-            window.emballageDejaApplique = false;
+// Si le poids réel est absent,
+// calculer le poids volumétrique des dimensions IA
+const poidsActuel =
+    parseFloat(poids?.value) || 0;
+
+if (poidsActuel <= 0 && poids) {
+
+    const poidsVolumetriqueIA =
+        (hIA * loIA * laIA) / 6000;
+
+    poids.value =
+        poidsVolumetriqueIA.toFixed(3);
+
+    window.poidsEstimeVolumetrique = true;
+
+} else {
+
+    window.poidsEstimeVolumetrique = false;
+
+}
+
+origineDimensions = "ia_estime";
+window.emballageDejaApplique = false;
 
             // Récupérer l'emballage actuellement sélectionné
             const emballageChoisi =
