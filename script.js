@@ -1149,35 +1149,17 @@ function calculerInformationsEmballage(
     let nomEmballage =
         "Carton";
 
-
     switch (type) {
 
-        case "petit-sachet":
-            nomEmballage = "Petit sachet";
-            break;
+    case "petit-sachet":
+        nomEmballage = "Sachet";
+        break;
 
-        case "sachet":
-            nomEmballage = "Sachet";
-            break;
+    case "petit-carton":
+        nomEmballage = "Carton";
+        break;
 
-        case "enveloppe":
-            nomEmballage = "Enveloppe";
-            break;
-
-        case "petit-carton":
-            nomEmballage = "Petit carton";
-            break;
-
-        case "carton":
-            nomEmballage = "Carton";
-            break;
-
-        case "grand-carton":
-            nomEmballage = "Grand carton";
-            break;
-
-    }
-
+}
 
     const hauteurEmballage =
         H + marge * 2;
