@@ -3903,29 +3903,21 @@ if (
 
                 // ==========================================
                 // CHOIX EMBALLAGE
-                // ==========================================
-
-                let emballageFinal = "auto";
+                // ==========================================  
+                let emballageFinal = "petit-sachet";
 
 if (choixEmballage) {
 
-    // Champ vide = aucun emballage
-    if (choixEmballage.value === "") {
-        emballageFinal = "";
+    if (
+        choixEmballage.value === "petit-sachet" ||
+        choixEmballage.value === "petit-carton"
+    ) {
+
+        emballageFinal =
+            choixEmballage.value;
+
     }
 
-    // Choix manuel d'un emballage
-    else if (choixEmballage.value !== "auto") {
-        emballageFinal = choixEmballage.value;
-    }
-
-    // Automatique = emballage détecté par la recherche
-    else {
-        emballageFinal = typeDetecte;
-    }
-
-} else {
-    emballageFinal = typeDetecte;
 }
 
 window.typeEmballageAuto =
