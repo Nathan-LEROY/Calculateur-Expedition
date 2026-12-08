@@ -420,17 +420,27 @@
             placeholder="88000"
         >
 
-        <h3>🚢 Tarif maritime</h3>
+        <h3>🚢 Tarifs maritimes</h3>
 
-        <label for="tarif-maritime">
-            Toutes marchandises ($/m³) :
-        </label>
-        <input
-            type="number"
-            id="tarif-maritime"
-            min="0"
-            placeholder="360"
-        >
+<label for="tarif-maritime-general">
+    Marchandise générale ($/m³) :
+</label>
+<input
+    type="number"
+    id="tarif-maritime-general"
+    min="0"
+    placeholder="360"
+>
+
+<label for="tarif-maritime-batterie">
+    Marchandise avec batterie ($/m³) :
+</label>
+<input
+    type="number"
+    id="tarif-maritime-batterie"
+    min="0"
+    placeholder="Tarif batterie"
+>
 
         <button type="button" id="btn-ajouter-transitaire">
             💾 Enregistrer le transitaire
