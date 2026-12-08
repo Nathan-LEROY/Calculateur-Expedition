@@ -448,8 +448,9 @@ const maritimeBatterie =
         transitaires[index].tarifsAvion = nouveauxTarifs;
 
         transitaires[index].tarifsMaritime = {
-            unique: maritime
-        };
+    general: maritimeGeneral,
+    batterie: maritimeBatterie
+};
 
         // Conserver le même identifiant
         transitaireEnregistre = transitaires[index];
