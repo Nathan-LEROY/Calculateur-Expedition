@@ -150,12 +150,22 @@ function afficherListeTransitaires() {
             transitaire.tarifs ||
             {};
 
-        const tarifsMaritime =
-            transitaire.tarifsMaritime
-                ? transitaire.tarifsMaritime.unique
-                : transitaire.tarifs
-                    ? transitaire.tarifs.maritime
-                    : undefined;
+        // Tarif maritime général
+const tarifMaritimeGeneral =
+    transitaire.tarifsMaritime
+        ? (
+            transitaire.tarifsMaritime.general ??
+            transitaire.tarifsMaritime.unique
+        )
+        : transitaire.tarifs
+            ? transitaire.tarifs.maritime
+            : undefined;
+
+// Tarif maritime batterie
+const tarifMaritimeBatterie =
+    transitaire.tarifsMaritime
+        ? transitaire.tarifsMaritime.batterie
+        : undefined;
 
         function afficherTarif(valeur) {
 
@@ -192,7 +202,9 @@ function afficherListeTransitaires() {
 
             <p>📦 NORMAL poudre : ${afficherTarif(tarifsAvion.normal_poudre)} Ar/kg</p>
 
-            <p>🚢 MARITIME : ${afficherTarif(tarifsMaritime)} $/m³</p>
+            <p>🚢 MARITIME général : ${afficherTarif(tarifMaritimeGeneral)} $/m³</p>
+
+             <p>🔋 MARITIME batterie : ${afficherTarif(tarifMaritimeBatterie)} $/m³</p>
         `;
 
         // Bouton modifier
@@ -255,12 +267,20 @@ function modifierTransitaire(id) {
         transitaire.tarifs ||
         {};
 
-    const tarifMaritimeActuel =
-        transitaire.tarifsMaritime
-            ? transitaire.tarifsMaritime.unique
-            : transitaire.tarifs
-                ? transitaire.tarifs.maritime
-                : "";
+    const tarifMaritimeGeneralActuel =
+    transitaire.tarifsMaritime
+        ? (
+            transitaire.tarifsMaritime.general ??
+            transitaire.tarifsMaritime.unique
+        )
+        : transitaire.tarifs
+            ? transitaire.tarifs.maritime
+            : "";
+
+const tarifMaritimeBatterieActuel =
+    transitaire.tarifsMaritime
+        ? transitaire.tarifsMaritime.batterie ?? ""
+        : "";
 
     // Remplir le formulaire
     nomNouveauTransitaire.value = transitaire.nom || "";
@@ -277,8 +297,11 @@ function modifierTransitaire(id) {
     tarifNormalPoudre.value =
         tarifsAvion.normal_poudre ?? "";
 
-    tarifMaritime.value =
-        tarifMaritimeActuel ?? "";
+    tarifMaritimeGeneral.value =
+    tarifMaritimeGeneralActuel ?? "";
+
+tarifMaritimeBatterie.value =
+    tarifMaritimeBatterieActuel ?? "";
 
     // Activer le mode modification
     transitaireEnModification = transitaire.id;
@@ -324,7 +347,8 @@ function supprimerTransitaire(id) {
         tarifNormalGeneral.value = "";
         tarifNormalBatterie.value = "";
         tarifNormalPoudre.value = "";
-        tarifMaritime.value = "";
+        tarifMaritimeGeneral.value = "";
+tarifMaritimeBatterie.value = "";
 
         btnAjouterTransitaire.textContent =
             "💾 Enregistrer le transitaire";
@@ -365,7 +389,11 @@ function ajouterTransitaire() {
     const normalGeneral = Number(tarifNormalGeneral.value);
     const normalBatterie = Number(tarifNormalBatterie.value);
     const normalPoudre = Number(tarifNormalPoudre.value);
-    const maritime = Number(tarifMaritime.value);
+    const maritimeGeneral =
+    Number(tarifMaritimeGeneral.value);
+
+const maritimeBatterie =
+    Number(tarifMaritimeBatterie.value);
 
     if (!nom) {
         alert("Veuillez saisir le nom du transitaire.");
@@ -377,14 +405,16 @@ function ajouterTransitaire() {
         tarifNormalGeneral.value === "" ||
         tarifNormalBatterie.value === "" ||
         tarifNormalPoudre.value === "" ||
-        tarifMaritime.value === "" ||
+        tarifMaritimeGeneral.value === "" ||
+        tarifMaritimeBatterie.value === "" ||
         express <= 0 ||
         normalGeneral <= 0 ||
         normalBatterie <= 0 ||
         normalPoudre <= 0 ||
-        maritime <= 0
+        maritimeGeneral <= 0 ||
+        maritimeBatterie <= 0
     ) {
-        alert("Veuillez saisir correctement les 5 tarifs.");
+        alert("Veuillez saisir correctement les 6 tarifs.");
         return;
     }
 
@@ -437,8 +467,9 @@ function ajouterTransitaire() {
             nom: nom,
             tarifsAvion: nouveauxTarifs,
             tarifsMaritime: {
-                unique: maritime
-            }
+    general: maritimeGeneral,
+    batterie: maritimeBatterie
+}
         };
 
         transitaires.push(transitaireEnregistre);
@@ -464,7 +495,8 @@ function ajouterTransitaire() {
     tarifNormalGeneral.value = "";
     tarifNormalBatterie.value = "";
     tarifNormalPoudre.value = "";
-    tarifMaritime.value = "";
+    tarifMaritimeGeneral.value = "";
+tarifMaritimeBatterie.value = "";
 
     // Réinitialiser le bouton
     btnAjouterTransitaire.textContent =
@@ -572,8 +604,11 @@ const tarifNormalBatterie =
 const tarifNormalPoudre =
     document.getElementById("tarif-normal-poudre");
 
-const tarifMaritime =
-    document.getElementById("tarif-maritime");
+const tarifMaritimeGeneral =
+    document.getElementById("tarif-maritime-general");
+
+const tarifMaritimeBatterie =
+    document.getElementById("tarif-maritime-batterie");
 
 const btnAjouterTransitaire =
     document.getElementById("btn-ajouter-transitaire");
