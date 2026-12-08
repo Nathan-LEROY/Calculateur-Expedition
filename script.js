@@ -1065,7 +1065,6 @@ console.log(
 
 }
 
-
 // ==========================================
 // INFORMATIONS EMBALLAGE
 // ==========================================
@@ -1145,7 +1144,6 @@ function calculerInformationsEmballage(
     const poidsEmballage =
         obtenirPoidsEmballage(type);
 
-
     let nomEmballage =
         "Carton";
 
@@ -1159,22 +1157,29 @@ function calculerInformationsEmballage(
         nomEmballage = "Carton";
         break;
 
-}
+}   
 
-    const hauteurEmballage =
-        H + marge * 2;
+    const emballageDejaApplique =
+    window.emballageDejaApplique === true;
 
-    const longueurEmballage =
-        L + marge * 2;
+const hauteurEmballage =
+    emballageDejaApplique
+        ? H
+        : H + marge * 2;
 
-    const largeurEmballage =
-        l + marge * 2;
+const longueurEmballage =
+    emballageDejaApplique
+        ? L
+        : L + marge * 2;
 
+const largeurEmballage =
+    emballageDejaApplique
+        ? l
+        : l + marge * 2;
 
     emballageInfo.textContent =
         "📦 EMBALLAGE : " +
         nomEmballage;
-
 
     typeInfo.textContent =
         "🏷️ Type : " +
@@ -1198,6 +1203,119 @@ function calculerInformationsEmballage(
 
 }
 
+
+// ==========================================
+// APPLIQUER LES DIMENSIONS DE L'EMBALLAGE
+// ==========================================
+
+const btnAppliquerEmballage =
+    document.getElementById(
+        "btn-appliquer-emballage"
+    );
+
+if (btnAppliquerEmballage) {
+
+    btnAppliquerEmballage.addEventListener(
+        "click",
+        function () {
+
+            const type =
+                choixEmballage?.value;
+
+            if (!type) {
+                alert("Veuillez sélectionner un emballage.");
+                return;
+            }
+
+            const H =
+                parseFloat(hauteur?.value) || 0;
+
+            const L =
+                parseFloat(longueur?.value) || 0;
+
+            const l =
+                parseFloat(largeur?.value) || 0;
+
+            const poidsProduit =
+                parseFloat(poids?.value) || 0;
+
+            if (H <= 0 || L <= 0 || l <= 0) {
+                alert("Veuillez d'abord renseigner les dimensions du produit.");
+                return;
+            }
+
+            if (poidsProduit <= 0) {
+                alert("Veuillez d'abord renseigner le poids du produit.");
+                return;
+            }
+
+            const marge =
+                obtenirMargeEmballage(type);
+
+            const poidsEmballage =
+                obtenirPoidsEmballage(type);
+
+            // Calcul des dimensions finales du colis
+            const hauteurEmballage =
+                H + marge * 2;
+
+            const longueurEmballage =
+                L + marge * 2;
+
+            const largeurEmballage =
+                l + marge * 2;
+
+            // Calcul du poids total du colis
+            const poidsTotal =
+                poidsProduit + poidsEmballage;
+
+            // Remplir les champs principaux
+            hauteur.value =
+                hauteurEmballage.toFixed(2);
+
+            longueur.value =
+                longueurEmballage.toFixed(2);
+
+            largeur.value =
+                largeurEmballage.toFixed(2);
+
+            poids.value =
+                poidsTotal.toFixed(3);
+
+            // Signaler que l'emballage est déjà inclus
+            window.emballageDejaApplique = true;
+
+            // Actualiser les informations affichées
+            calculerInformationsEmballage(type);
+
+            // Actualiser le poids facturable
+            const poidsFacturable =
+                Math.max(
+                    poidsTotal,
+                    (
+                        hauteurEmballage *
+                        longueurEmballage *
+                        largeurEmballage
+                    ) / 6000
+                );
+
+            const affichagePoids =
+                document.getElementById(
+                    "poids-facturable-recherche"
+                );
+
+            if (affichagePoids) {
+                affichagePoids.textContent =
+                    "💰 Poids facturable : " +
+                    poidsFacturable.toFixed(3) +
+                    " kg";
+            }
+
+            alert("Les dimensions et le poids de l'emballage ont été appliqués !");
+        }
+    );
+
+}
 
 // ==========================================
 // VOLUME MARITIME
@@ -3834,6 +3952,7 @@ if (btnUtiliserDimensionsIA) {
             }
 
             origineDimensions = "ia_estime";
+            window.emballageDejaApplique = false;
 
             // Récupérer l'emballage actuellement sélectionné
             const emballageChoisi =
