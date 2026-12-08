@@ -1701,6 +1701,9 @@ const tarifsAvionActifs =
         )
         : TARIFS_AVION;
     
+        const emballageDejaApplique =
+        window.emballageDejaApplique === true;
+
     const poidsProduit =
         parseFloat(
             poids?.value
@@ -1710,21 +1713,29 @@ const tarifsAvionActifs =
         window.typeEmballageAuto !== undefined &&
         window.typeEmballageAuto !== null
             ? window.typeEmballageAuto
-            : "carton";
+            : "petit-sachet";
 
     const poidsEmballage =
-        obtenirPoidsEmballage(
-            typeEmballageAuto
-        );
+        emballageDejaApplique
+            ? 0
+            : obtenirPoidsEmballage(
+                typeEmballageAuto
+            );
 
     const poidsReel =
         poidsProduit +
         poidsEmballage;
 
     const poidsVolumetrique =
-        calculerPoidsVolumetrique(
-            typeEmballageAuto
-        );
+        emballageDejaApplique
+            ? (
+                (parseFloat(hauteur?.value) || 0) *
+                (parseFloat(longueur?.value) || 0) *
+                (parseFloat(largeur?.value) || 0)
+              ) / 6000
+            : calculerPoidsVolumetrique(
+                typeEmballageAuto
+            );
 
     const poidsFacturable =
         Math.max(
@@ -2169,6 +2180,8 @@ if (choixEmballage) {
 
             const emballageChoisi =
                 choixEmballage.value;
+            
+            window.emballageDejaApplique = false;
 
             console.log(
                 "🔎 CHANGEMENT SELECT EMBALLAGE :",
