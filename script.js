@@ -3838,12 +3838,14 @@ const btnUtiliserDimensionsIA =
         "btnUtiliserDimensionsIA"
     );
 
+
 if (btnUtiliserDimensionsIA) {
 
     btnUtiliserDimensionsIA.addEventListener(
         "click",
         function () {
 
+            // Remplir les dimensions du produit
             if (hauteur) {
                 hauteur.value = hIA;
             }
@@ -3856,11 +3858,38 @@ if (btnUtiliserDimensionsIA) {
                 largeur.value = laIA;
             }
 
-            origineDimensions =
-                "ia_estime";
+            origineDimensions = "ia_estime";
+
+            // Récupérer l'emballage actuellement sélectionné
+            const emballageChoisi =
+                choixEmballage && choixEmballage.value !== ""
+                    ? choixEmballage.value === "auto"
+                        ? (window.typeEmballageAuto || "carton")
+                        : choixEmballage.value
+                    : "carton";
+
+            // Actualiser les dimensions de l'emballage
+            calculerInformationsEmballage(
+                emballageChoisi
+            );
+
+            // Recalculer le poids facturable
+            const poidsFacturable =
+                calculerPoidsFacturable(
+                    emballageChoisi
+                );
+
+            if (poidsFacturableRecherche) {
+
+                poidsFacturableRecherche.textContent =
+                    "💰 Poids facturable : " +
+                    poidsFacturable.toFixed(3) +
+                    " kg";
+
+            }
 
             console.log(
-                "DIMENSIONS IA UTILISÉES PAR L'UTILISATEUR :",
+                "DIMENSIONS IA UTILISÉES :",
                 hIA,
                 loIA,
                 laIA
